@@ -1,0 +1,125 @@
+*{box-sizing:border-box}
+:root{
+  --bg:#f6f7f9;
+  --ink:#1f2328;
+  --muted:#6b7280;
+  --brand:#4956d6;
+  --brand-weak:rgba(73,86,214,.15);
+  --ok:#0ea5e9;
+  --danger:#dc2626;
+  --ghost:#e5e7eb;
+  --card:#ffffff;
+  --shadow:0 6px 20px rgba(0,0,0,.08);
+  --radius:16px;
+}
+html,body{height:100%}
+body{
+  margin:0; font-family:system-ui,-apple-system,"Noto Sans TC",Segoe UI,Roboto;
+  color:var(--ink); background:linear-gradient(180deg,#f9fafb,#eef2ff 50%,#f9fafb);
+}
+
+/* Hero */
+.hero{ text-align:center; padding:48px 16px 24px; }
+.hero h1{ margin:0 0 8px; font-weight:800; letter-spacing:.02em; }
+.subtitle{ color:var(--muted); margin:0 0 16px; }
+
+.cta-pulse{
+  appearance:none; border:0; border-radius:999px; padding:14px 24px;
+  background: radial-gradient(120px 120px at center, var(--brand-weak), transparent 70%),
+              linear-gradient(90deg,#4f46e5,#60a5fa);
+  color:#fff; font-weight:700; cursor:pointer; box-shadow:var(--shadow);
+  animation:pulse 2.2s ease-in-out infinite;
+}
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.04)}
+  100%{transform:scale(1)}
+}
+
+/* 布局 */
+.layout{
+  display:grid; gap:20px; padding:20px; max-width:1200px; margin:0 auto 40px;
+  grid-template-columns: 2fr 1fr;
+}
+.pane{
+  background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow);
+  padding:16px; min-height:60vh;
+}
+.pane-left{ display:flex; flex-direction:column; }
+.toolbar{ display:flex; gap:8px; margin-bottom:12px; }
+.btn{
+  border:1px solid transparent; border-radius:12px; padding:8px 14px; cursor:pointer;
+  background:#f3f4f6; font-weight:700;
+}
+.btn.primary{ background:#4f46e5; color:#fff; }
+.btn.danger{ background:#fee2e2; color:#991b1b; }
+.btn.ghost{ background:#fff; border-color:#e5e7eb; color:#374151; }
+.btn.icon{ padding:6px 10px; }
+.btn.mic{ background:#e0f2fe; color:#075985; }
+.btn.listening{ background:#cffafe; box-shadow:0 0 0 4px #a5f3fc; }
+
+/* 對話 */
+.chat-list{ flex:1 1 auto; overflow:auto; padding:6px; border:1px dashed #e5e7eb; border-radius:12px; }
+.bubble{ display:flex; gap:10px; padding:10px 12px; margin:10px 0; border-radius:14px; background:#f9fafb; }
+.bubble.user{ background:#eef2ff; }
+.bubble .role{ width:24px }
+.bubble .text{ white-space:pre-wrap; line-height:1.6 }
+
+.hint{ color:var(--muted); margin-top:8px; font-size:.92rem }
+
+/* 結果卡 */
+.result-area{ margin-top:14px; }
+.result-area h3{ margin:0 0 8px; }
+.result-grid{ display:grid; gap:12px; grid-template-columns: repeat(auto-fill,minmax(240px,1fr)); }
+.course-card{
+  background:#fff; border:1px solid #eef2ff; border-radius:14px; padding:12px; box-shadow:var(--shadow);
+  display:flex; flex-direction:column; gap:6px;
+}
+.course-title{ font-weight:800 }
+.course-desc{ color:#475569; min-height:48px; }
+.course-price{ font-weight:800; color:#111827; }
+.course-actions{ margin-top:6px }
+.course-actions .btn.add{ background:#10b981; color:#fff; }
+
+/* 購物車 */
+.cart-header{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.cart-list{ list-style:none; margin:0; padding:0; border:1px dashed #e5e7eb; border-radius:12px; }
+.cart-item{
+  display:grid; grid-template-columns: 1fr auto auto auto; align-items:center;
+  gap:10px; padding:10px 12px; border-bottom:1px solid #eef2ff;
+}
+.cart-item:last-child{ border-bottom:0; }
+.cart-item .name{ font-weight:700 }
+.cart-item .qty{ color:#64748b }
+.cart-item .price{ font-weight:800 }
+.cart-footer{ display:flex; justify-content:space-between; align-items:center; margin-top:10px; }
+.total{ font-weight:800 }
+
+/* RWD */
+@media (max-width: 960px){
+  .layout{ grid-template-columns: 1fr; }
+}
+/* =========================
+   課程卡片圖片固定比例
+   ========================= */
+.course-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.course-img-wrap {
+    width: 100%;
+    height: 180px;     /* ⭐ 課程圖片高度（依需要可調整） */
+    overflow: hidden;
+    border-bottom: 1px solid #eee;
+}
+
+.course-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* ⭐ 裁切圖片填滿，不變形 */
+    object-position: center; /* ⭐ 居中 */
+}

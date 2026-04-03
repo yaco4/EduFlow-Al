@@ -1,0 +1,164 @@
+/* ===========================
+   rwd-safe.css  (opt-in utilities)
+   - 不覆寫既有樣式：全部以 .rwd- 前綴
+   - 手機優先、常用響應式工具
+   - 斷點參考：sm 576 / md 768 / lg 992 / xl 1200
+   =========================== */
+
+/* ---------- 容器與版面 ---------- */
+.rwd-container {
+  width: min(100% - 2rem, 1200px);
+  margin-inline: auto;
+}
+.rwd-section { padding-block: clamp(16px, 3vw, 32px); }
+
+/* 兩欄 / 有側欄佈局（可選） */
+.rwd-layout { display: flex; gap: 16px; }
+.rwd-sidebar { flex: 0 0 var(--sidebar-w, 250px); }
+.rwd-main { flex: 1 1 auto; min-width: 0; } /* 防表格撐破 */
+.rwd-sticky { position: sticky; top: 0; }
+
+/* 到 lg 以下改為直式堆疊 */
+@media (max-width: 991.98px) {
+  .rwd-layout { flex-direction: column; }
+  .rwd-sidebar { width: 100%; }
+}
+
+/* ---------- 網格（通用卡片/表單版面） ---------- */
+.rwd-grid { display: grid; gap: clamp(12px, 2.5vw, 20px); }
+.rwd-cols-1 { grid-template-columns: 1fr; }
+.rwd-cols-2 { grid-template-columns: repeat(2, 1fr); }
+.rwd-cols-3 { grid-template-columns: repeat(3, 1fr); }
+.rwd-cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+/* 小螢幕自動降欄 */
+@media (max-width: 991.98px) {
+  .rwd-cols-4 { grid-template-columns: repeat(2, 1fr); }
+  .rwd-cols-3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 575.98px) {
+  .rwd-cols-4, .rwd-cols-3, .rwd-cols-2 { grid-template-columns: 1fr; }
+}
+
+/* ---------- 表格 RWD 工具 ---------- */
+/* 橫向卷軸包裹（不改你原本 .table 樣式） */
+.rwd-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 表頭吸頂（搭配 .table 使用） */
+.rwd-table-sticky thead th {
+  position: sticky; top: 0; z-index: 1;
+  background: inherit; /* 沿用原本背景 */
+}
+
+/* 小螢幕堆疊表格（需要在 <td> 加 data-label） */
+@media (max-width: 575.98px) {
+  .rwd-table-stack table,
+  .rwd-table-stack thead,
+  .rwd-table-stack tbody,
+  .rwd-table-stack th,
+  .rwd-table-stack td,
+  .rwd-table-stack tr { display: block; width: 100%; }
+  .rwd-table-stack thead { display: none; }
+  .rwd-table-stack tr { margin-bottom: 12px; border: 1px solid rgba(0,0,0,.08); border-radius: 12px; overflow: hidden; }
+  .rwd-table-stack td {
+    display: grid;
+    grid-template-columns: 40% 1fr;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 12px;
+    border-bottom: 1px dashed rgba(0,0,0,.06);
+    word-break: break-word;
+  }
+  .rwd-table-stack td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    opacity: .75;
+  }
+  .rwd-table-stack td:last-child { border-bottom: 0; }
+}
+
+/* ---------- 媒體元素 ---------- */
+.rwd-img, .rwd-fluid-img img, .rwd-fluid-media iframe, .rwd-fluid-media video {
+  max-width: 100%; height: auto; display: block;
+}
+.rwd-video-16x9 { aspect-ratio: 16 / 9; width: 100%; }
+
+/* ---------- 文字與截斷 ---------- */
+.rwd-text-title { font-size: clamp(1.125rem, 2.5vw, 1.75rem); font-weight: 700; }
+.rwd-text-body { font-size: clamp(.95rem, 1.6vw, 1rem); line-height: 1.6; }
+.rwd-ellipsis-1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rwd-ellipsis-2 {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---------- 顯示/隱藏（不影響 Bootstrap 的 d-*） ---------- */
+.rwd-hide-sm { display: none; }
+@media (min-width: 576px) { .rwd-hide-sm { display: initial; } }
+
+.rwd-show-sm { display: initial; }
+@media (min-width: 576px) { .rwd-show-sm { display: none; } }
+
+.rwd-hide-md { display: none; }
+@media (min-width: 768px) { .rwd-hide-md { display: initial; } }
+
+.rwd-show-md { display: initial; }
+@media (min-width: 768px) { .rwd-show-md { display: none; } }
+
+.rwd-hide-lg { display: none; }
+@media (min-width: 992px) { .rwd-hide-lg { display: initial; } }
+
+.rwd-show-lg { display: initial; }
+@media (min-width: 992px) { .rwd-show-lg { display: none; } }
+
+/* ---------- 對齊與間距 ---------- */
+.rwd-center { display: grid; place-items: center; }
+.rwd-center-inline { text-align: center; }
+.rwd-gap-xs { gap: 6px; } .rwd-gap-sm { gap: 10px; }
+.rwd-gap-md { gap: 16px; } .rwd-gap-lg { gap: 24px; }
+
+/* ---------- 卡片與容器（不覆寫現有 .card） ---------- */
+.rwd-card {
+  background: var(--rwd-card-bg, #fff);
+  border: 1px solid rgba(0,0,0,.08);
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.06);
+  padding: clamp(12px, 2.5vw, 20px);
+}
+.rwd-rounded { border-radius: 12px; }
+.rwd-soft { background: rgba(0,0,0,.03); }
+
+/* ---------- 表單版面（不動原 input 樣式） ---------- */
+.rwd-form-grid { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 575.98px) { .rwd-form-grid { grid-template-columns: 1fr; } }
+
+/* ---------- 按鈕尺寸（不改你原本的 .btn 色系/外觀） ---------- */
+.rwd-btn-lg { padding: 12px 18px; font-size: 1rem; line-height: 1.2; border-radius: 12px; }
+.rwd-btn-block { display: inline-flex; width: 100%; justify-content: center; }
+
+/* ---------- 快速修復：避免內容溢出 ---------- */
+.rwd-no-overflow-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.rwd-break { overflow-wrap: anywhere; word-break: break-word; }
+
+/* ---------- Modal/Dlg 小螢幕全寬（自定義容器） ---------- */
+@media (max-width: 575.98px) {
+  .rwd-modal-full { width: 100vw; max-width: 100vw; margin: 0; border-radius: 0; }
+}
+
+/* ---------- 列表在小螢幕的觸控間距 ---------- */
+@media (max-width: 575.98px) {
+  .rwd-tap-target > * { min-height: 44px; display: flex; align-items: center; }
+}
+
+/* ---------- QR/圖片框共用（置中 + 圓角） ---------- */
+.rwd-media-box {
+  display: grid; place-items: center;
+  padding: 16px; border-radius: 16px;
+  background: rgba(0,0,0,.03);
+}
+.rwd-media-box > canvas,
+.rwd-media-box > img { max-width: 100%; height: auto; }

@@ -1,0 +1,170 @@
+# =========================
+# Environment / Secret files
+# =========================
+.env
+.env.local
+.env.*.local
+
+config.php
+config.local.php
+settings.local.php
+
+db_connect.php
+ngrok_config.php
+settings.php
+
+# manager / teacher / user 內的私密設定檔
+manager/db_connect.php
+manager/ngrok_config.php
+manager/settings.php
+
+teacher/db_connect.php
+teacher/ngrok_config.php
+teacher/settings.php
+
+user/db_connect.php
+user/ngrok_config.php
+user/settings.php
+
+# 額外補充：另一種常見命名
+manager/db_config.php
+teacher/db_config.php
+user/db_config.php
+
+# 其他可能存放敏感資訊的位置
+/secrets/
+/private/
+/config/config.php
+
+# =========================
+# Debug / server info
+# =========================
+phpinfo.php
+
+# =========================
+# Composer local binaries
+# =========================
+composer.phar
+composer.phar.sha256sum
+
+# =========================
+# Logs / Cache / Temp
+# =========================
+*.log
+*.tmp
+*.temp
+*.cache
+*.bak
+
+/cache/
+/tmp/
+/logs/
+/storage/cache/
+/storage/logs/
+
+# manager / teacher / user 可能各自有暫存資料夾
+manager/cache/
+manager/tmp/
+manager/logs/
+
+teacher/cache/
+teacher/tmp/
+teacher/logs/
+
+user/cache/
+user/tmp/
+user/logs/
+
+# =========================
+# Upload files / Generated files
+# =========================
+/uploads/
+/public/uploads/
+/assets/uploads/
+/media/uploads/
+/capture/
+/captures/
+/snapshots/
+/thumbnails/
+
+manager/uploads/
+manager/capture/
+manager/captures/
+
+teacher/uploads/
+teacher/capture/
+teacher/captures/
+
+user/uploads/
+user/capture/
+user/captures/
+
+# 課堂擷取 / 影片 / 產生檔
+*.mp4
+*.avi
+*.mov
+*.wmv
+*.webm
+
+# 圖片分析或產生縮圖時可能會用到
+*.thumb.jpg
+*.thumb.png
+
+# =========================
+# Dependency folders
+# =========================
+/node_modules/
+vendor/bin/
+
+# 如果你不想把 vendor 上傳，也可改成解除下面註解
+# /vendor/
+
+# =========================
+# IDE / OS files
+# =========================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================
+# Test / Debug logs
+# =========================
+php-error.log
+php-worker.log
+debug.log
+error.log
+
+manager/php-error.log
+teacher/php-error.log
+user/php-error.log
+
+# =========================
+# Database exports / backups
+# =========================
+*.sql.gz
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+
+/database/backup/
+/database/backups/
+
+# 如果你有真實資料庫匯出檔，不要放上去
+*.sqlite
+*.db
+
+# =========================
+# Certificates / local certs
+# =========================
+# 如果 cacert.pem 是你專案必要檔案，就不要忽略它
+# 如果只是本機測試用，可以打開下面這行
+# cacert.pem
+
+# =========================
+# Local tools / binaries
+# =========================
+teacher/bin/ffmpeg/

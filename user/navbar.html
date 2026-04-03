@@ -1,0 +1,171 @@
+<!-- navbar.html -->
+<nav class="navbar navbar-expand-lg navbar-light bg-transparent fixed-top" id="mainNavbar">
+  <div class="container">
+    <a class="navbar-brand" href="index.html#hero">網頁名稱</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html#hero">首頁</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#about">關於我們</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#features">課程介紹</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#coach-section">教練介紹</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#contact-section">聯絡我們</a></li>
+
+        <!-- 購物車按鈕 -->
+        <div class="dropdown me-2">
+          <button class="btn  dropdown-toggle" id="cartDropdown" data-bs-toggle="dropdown">
+            NT$<span id="totalPrice">0</span> <i class="bi bi-cart"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end" id="cartItems">
+            <li><span class="dropdown-item">購物車內沒有商品</span></li>
+            <li>
+              <button class="btn btn-secondary w-100 mt-2" onclick="showCheckout()">結帳</button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 觸發 Modal 的按鈕 -->
+        <button class="btn" type="button" data-bs-toggle="modal" data-bs-target="#loginModal">
+          登入/註冊 <i class="bi bi-person"></i>
+        </button>
+        <!-- Bootstrap Modal 樣板 -->
+        <div class="modal fade" id="loginModal" data-bs-backdrop="false" tabindex="-1" aria-labelledby="loginModalLabel"
+          aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-content custom-modal-content">
+                <!-- Modal Header -->
+                <div class="modal-header custom-modal-header">
+                  <h5 class="modal-title" id="loginModalLabel">會員登入</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <!-- Modal Body: 登入表單內容 -->
+                <div class="modal-body custom-modal-body">
+                  <p>請輸入帳號密碼</p>
+                  <form>
+                    <div class="mb-3">
+                      <label for="username" class="form-label">使用者名稱</label>
+                      <input type="text" class="form-control" id="username" placeholder="輸入您的帳號">
+                    </div>
+                    <div class="mb-3">
+                      <label for="password" class="form-label">使用者密碼</label>
+                      <input type="password" class="form-control" id="password" placeholder="輸入您的密碼">
+                    </div>
+                    <div class="mb-3 form-check">
+                      <input type="checkbox" class="form-check-input" id="rememberMe">
+                      <label class="form-check-label" for="rememberMe">記住我</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">登入</button>
+                  </form>
+                </div>
+
+                <!-- Modal Footer: 連結到註冊 -->
+                <div class="modal-footer d-block text-center">
+                  <a href="#" class="link-secondary" data-bs-dismiss="modal" data-bs-toggle="modal"
+                    data-bs-target="#forgotPasswordModal">忘記密碼？</a>
+                  <br>
+                  <span>還不是會員？</span>
+                  <!-- 註冊按鈕: 關閉登入視窗並打開註冊視窗 -->
+                  <a href="#" class="link-primary" data-bs-dismiss="modal" data-bs-toggle="modal"
+                    data-bs-target="#registerModal">註冊</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 忘記密碼 / 重設密碼 Modal -->
+          <div class="modal fade" data-bs-backdrop="false" id="forgotPasswordModal" tabindex="-1"
+            aria-labelledby="forgotPasswordModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+
+              <div class="modal-content custom-modal-content">
+                <!-- Modal Header -->
+                <div class="modal-header custom-modal-header">
+                  <h5 class="modal-title" id="forgotPasswordModalLabel">重設密碼</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <!-- Modal Body -->
+                <div class="modal-body custom-modal-body">
+                  <p>恢復密碼</p>
+                  <form>
+                    <label for="forgotEmail" class="form-label">Username or E-mail</label>
+                    <input type="email" class="form-control mb-3" id="forgotEmail" placeholder="輸入您的信箱或使用者名稱">
+
+                    <button type="submit" class="btn custom-btn-orange w-100">SEND MY PASSWORD</button>
+                  </form>
+                  <p class="mt-2 text-muted" style="font-size: 0.85rem;">
+                    A password will be e-mailed to you.
+                  </p>
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="modal-footer custom-modal-footer d-flex justify-content-between">
+                  <!-- 回到登入 -->
+                  <div>
+                    <span>Back to</span>
+                    <a href="#" class="link-primary" data-bs-dismiss="modal" data-bs-toggle="modal"
+                      data-bs-target="#loginModal">登入</a>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+
+          <!-- 註冊 Modal -->
+          <div class="modal fade" id="registerModal" data-bs-backdrop="false" tabindex="-1"
+            aria-labelledby="registerModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+
+                <div class="modal-content custom-modal-content">
+
+
+                  <!-- Modal Header -->
+                  <div class="modal-header custom-modal-header">
+                    <h5 class="modal-title" id="registerModalLabel">建立帳戶</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                  </div>
+                  <!-- Modal Body: 註冊表單內容 -->
+                  <div class="modal-body custom-modal-body">
+                    <p>歡迎！建立一個帳戶</p>
+                    <form>
+                      <div class="mb-3">
+                        <label for="reg_username" class="form-label">使用者名稱</label>
+                        <input type="text" class="form-control" id="reg_username" placeholder="輸入您的名稱">
+                      </div>
+                      <div class="mb-3">
+                        <label for="reg_email" class="form-label">電子信箱</label>
+                        <input type="email" class="form-control" id="reg_email" placeholder="name@example.com">
+                      </div>
+                      <div class="mb-3">
+                        <label for="reg_password" class="form-label">使用者密碼</label>
+                        <input type="password" class="form-control" id="reg_password" placeholder="密碼">
+                      </div>
+                      <div class="mb-3">
+                        <label for="reg_password2" class="form-label">重複輸入密碼</label>
+                        <input type="password" class="form-control" id="reg_password2" placeholder="再次確認密碼">
+                      </div>
+                      <button type="submit" class="btn btn-primary w-100">註冊會員</button>
+                    </form>
+                  </div>
+                  <!-- Modal Footer: 連結回登入 -->
+                  <div class="modal-footer custom-modal-footer d-block text-center">
+                    <span>已經是會員？</span>
+                    <!-- 回到登入視窗 -->
+                    <a href="#" class="link-primary" data-bs-dismiss="modal" data-bs-toggle="modal"
+                      data-bs-target="#loginModal">登入</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+      </ul>
+    </div>
+  </div>
+</nav>

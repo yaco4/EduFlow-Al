@@ -1,0 +1,103 @@
+/* 三條線選單 hover 背景色 */
+.home-page .dropdown-menu .dropdown-item:hover {
+  background-color: #7B5D89 !important;
+  color: white !important;
+  /* 背景深色時字變白，看得清楚 */
+}
+
+/* my_courses.html  */
+.body {
+  padding-top: 70px;
+ background: linear-gradient(#d8cdc3, #a5938b);
+}
+
+
+.course-card {
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.course-card:hover {
+  transform: translateY(-5px);
+}
+
+.course-status.active {
+  color: green;
+  font-weight: bold;
+}
+
+.course-status.completed {
+  color: gray;
+}
+
+/* index.html - 導覽列字體白色 */
+.home-page .navbar .nav-link,
+.home-page .navbar .navbar-brand,
+.home-page .navbar .btn,
+.home-page #menuDropdown i {
+  color: white !important;
+}
+
+/* my_courses.html - 導覽列字體黑色，hover 時變白 */
+.courses-page .navbar .nav-link,
+.courses-page .navbar .navbar-brand,
+.courses-page .navbar .btn,
+.courses-page #menuDropdown i {
+  color: rgb(255, 255, 255) !important;
+}
+
+.courses-page .navbar .nav-link:hover,
+.courses-page .navbar .btn:hover,
+.courses-page #menuDropdown i:hover {
+  color: white !important;
+}
+
+
+.home-page .navbar .nav-link:hover,
+.courses-page .navbar .nav-link:hover {
+  background-color: #7B5D89;
+  border-radius: 6px;
+}
+
+/* 導覽列字體黑色與 hover 效果 */
+.coupons-page .navbar .nav-link,
+.coupons-page .navbar .navbar-brand,
+.coupons-page .navbar .btn,
+.coupons-page #menuDropdown i {
+  color: black !important;
+}
+
+.coupons-page .navbar .nav-link:hover,
+.coupons-page .navbar .btn:hover,
+.coupons-page #menuDropdown i:hover {
+  color: white !important;
+  background-color: #7B5D89;
+  border-radius: 5px;
+}
+
+/* 優惠券樣式 */
+.coupon-card {
+  background-color: #f7f3f9;
+  border: 1px solid #ddd;
+  border-left: 5px solid #7B5D89;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+}
+
+.btn-refund {
+  background-color: rgb(204, 55, 55) !important;
+  color: #ffffff !important;
+}
+
+.btn-change-course {
+  background-color: rgb(29, 29, 179) !important;
+}
+
+.refund-pending {
+  background-color: #f8f9fa !important;
+  color: #6c757d !important;
+  border: 1px solid #adb5bd !important;
+  opacity: 0.7;
+}

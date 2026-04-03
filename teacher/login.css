@@ -1,0 +1,91 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-image: url('images/background.jpg'); /* 背景圖 */
+    background-size: cover;
+    margin: 0;
+}
+
+.login-container {
+    display: flex;
+    width: 800px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.login-left {
+    flex: 1;
+    background: rgba(153, 184, 231, 0.8);
+    color: white;
+    padding: 40px;
+}
+
+.login-right {
+    flex: 1;
+    background: #2c2c2c;
+    color: white;
+    padding: 40px;
+}
+
+.login-right input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 5px;
+}
+
+/* 🔹 美化登入按鈕 */
+.login-btn {
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(135deg, #ceabf3, #a0c0f7); /* 紫藍漸層 */
+    border: none;
+    border-radius: 25px; /* 圓角按鈕 */
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* 🔹 按鈕懸停 (hover) 動畫 */
+.login-btn:hover {
+    background: linear-gradient(135deg, #abc1e9, #cbb0e7); /* 反轉漸層 */
+    transform: scale(1.05);
+    box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* 🔹 按鈕點擊 (active) 效果 */
+.login-btn:active {
+    transform: scale(0.98);
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+
+/* 註冊按鈕樣式 */
+.register-btn {
+    display: block;
+    width: 100%;
+    padding: 12px 20px;
+    margin-top: 10px;
+    font-size: 16px;
+    text-align: center;
+    color: white;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.register-btn:hover {
+    background: linear-gradient(135deg, #2575fc, #6a11cb);
+    transform: scale(1.02);
+}

@@ -1,0 +1,100 @@
+ /* 讓 body 使用 flex 排版，確保 Sidebar + 內容區塊排列 */
+ body {
+    
+    display: flex;
+    margin: 0;
+    height: 100vh;
+}
+
+
+/* 內容區塊 - 讓內容區塊有正確的寬度 */
+#content {
+    flex-grow: 1;
+    margin-left: 250px;
+    padding: 20px;
+    min-height: 100vh; /* 讓內容至少填滿畫面 */
+}
+
+/* 美化按鈕 */
+.student-class-btn {
+    margin: 5px;
+    padding: 8px 15px;
+    border: none;
+    background-color: #4CAF50;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.student-class-btn:hover {
+    background-color: #4CAF50;
+}
+
+/* 美化新增學生按鈕 */
+#add-student-btn {
+    margin-top: 10px;
+    padding: 8px 15px;
+    border: none;
+    background-color: #28a745;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#add-student-btn:hover {
+    background-color: #218838;
+}
+
+/* 美化輸入框 */
+#student-name {
+    margin: 10px 0;
+    padding: 8px;
+    width: 250px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* 美化表格 */
+table {
+    width: 100%;
+    background-color: white;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+th {
+    background-color: #007bff;
+    color: white;
+}
+/*簽到頁面*/
+.d-flex.align-items-center {
+    margin-bottom: 10px; /* 按鈕與表格之間的距離 */
+  }
+  .ms-3 {
+    margin-left: 20px; /* 讓標題與按鈕有適當距離 */
+  }
+/*頁面捲動*/
+.table-container {
+    max-height: 500px; /* 設定最大高度 */
+    overflow-y: auto; /* 當內容超過時，允許垂直滾動 */
+   
+}
+
+.table-container thead {
+    position: sticky;
+    top: 0;
+    background-color: white; /* 讓表頭固定且有背景色 */
+    z-index: 10; /* 確保表頭在最上層 */
+}
+
+.btn-group {
+    margin-bottom: 10px; /* 增加按鈕下方間距 */
+}

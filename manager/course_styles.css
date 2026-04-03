@@ -1,0 +1,174 @@
+/* =========================================
+   課程管理頁（命名空間：.page-course-manage）
+   - 只作用在本頁，避免污染全站
+   ========================================= */
+
+.page-course-manage {
+  margin: 0; /* 不要用 body 的外距推擠整個版面 */
+}
+
+/* 主要內容容器（取代原本 body margin） */
+.page-course-manage #content {
+  padding: 20px;
+}
+
+/* 共用 */
+.page-course-manage .hidden { display: none !important; }
+
+/* 面板 */
+.page-course-manage .panel { padding: 16px; background: transparent; }
+
+/* 行事曆 iframe 區 */
+.page-course-manage .calendar-frame {
+  width: 100%;
+  height: 78vh;
+  border: none;
+  background: transparent;
+}
+
+/* 課程卡片列表 */
+.page-course-manage #course-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+/* 卡片本體 */
+.page-course-manage .course-card {
+  width: 100% !important;
+  max-width: none !important;
+  flex: none !important;
+}
+
+.page-course-manage .course-card img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+}
+
+/* 狀態徽章 */
+.page-course-manage .status-badge {
+  display:inline-block;
+  border-radius:8px;
+  padding:2px 8px;
+  font-weight:600;
+  line-height:1.4;
+}
+.page-course-manage .status-open  { background:#d1f7d6; color:#0f7a29; }
+.page-course-manage .status-paused{ background:#ffe9bf; color:#8a5b00; }
+.page-course-manage .status-closed{ background:#ffd6d6; color:#8a0014; }
+
+.page-course-manage .trial-yes{ background:#d6ecff; color:#135e96; }
+.page-course-manage .trial-no { background:#e9ecef; color:#495057; }
+
+/* 課程內容章節連結 */
+.page-course-manage .content-link {
+  cursor:pointer;
+  color:#135e96;
+  font-weight:700;
+  text-decoration: none;
+}
+.page-course-manage .content-link:hover { text-decoration: underline; }
+
+/* 自製 Modal（避免覆蓋 Bootstrap .modal） */
+.page-course-manage .modal-backdrop-like {
+  display:none; position:fixed; inset:0;
+  background:rgba(0,0,0,.35); z-index:1049;
+}
+.page-course-manage .modal-like {
+  display:none; position:fixed;
+  left:50%; top:50%; transform:translate(-50%,-50%);
+  z-index:1050; width:min(980px,95vw);
+  max-height:90vh; overflow:auto;
+  background:#fff; border-radius:12px;
+  box-shadow:0 20px 60px rgba(0,0,0,.25);
+}
+.page-course-manage .modal-like .modal-header,
+.page-course-manage .modal-like .modal-footer { padding:12px 16px; }
+.page-course-manage .modal-like .modal-body { padding:16px; }
+.page-course-manage .modal-like .modal-header {
+  display:flex; justify-content:space-between; align-items:center;
+  border-bottom:1px solid #eee;
+}
+.page-course-manage .modal-like .close-x { cursor:pointer; }
+
+/* 表單區塊 */
+.page-course-manage .form-section { margin-bottom:20px; }
+
+.page-course-manage .section-title {
+  display:flex; align-items:center; gap:8px;
+  font-weight:700; margin-bottom:8px;
+}
+.page-course-manage .section-title .ico {
+  width:28px; height:28px; display:inline-grid;
+  place-items:center; background:#f1f3f5; border-radius:8px;
+}
+
+/* 上傳縮圖 */
+.page-course-manage #image-preview {
+  width:160px; height:120px; object-fit:cover;
+  border-radius:8px; border:1px solid #eee;
+  display:none;
+}
+
+/* 逐堂內容 */
+.page-course-manage .session-block {
+  border:1px solid #e9ecef; border-radius:8px;
+  padding:12px; margin-bottom:10px; background:#fff;
+}
+.page-course-manage .session-head {
+  display:flex; align-items:center; gap:8px; margin-bottom:8px;
+}
+.page-course-manage .session-chip {
+  display:inline-block; background:#f1f3f5; color:#495057;
+  border-radius:999px; padding:2px 10px; font-weight:600;
+}
+
+/* 工具列（新增/刪除堂數） */
+.page-course-manage .sticky-tools {
+  position:sticky; top:0; background:#fff;
+  padding:8px 0; z-index:2; display:flex; gap:8px;
+}
+
+/* ========== Radio 樣式：未選灰色，選取顯示主題色 ========== */
+.page-course-manage .btn-check + .btn-outline-primary,
+.page-course-manage .btn-check + .btn-outline-success,
+.page-course-manage .btn-check + .btn-outline-warning,
+.page-course-manage .btn-check + .btn-outline-danger,
+.page-course-manage .btn-check + .btn-outline-secondary {
+  background: #f8f9fa !important;
+  border-color: #ced4da !important;
+  color: #6c757d !important;
+}
+
+/* 選取狀態（恢復主題色） */
+.page-course-manage .btn-check:checked + .btn-outline-primary {
+  background:#0d6efd !important; border-color:#0d6efd !important; color:#fff !important;
+}
+.page-course-manage .btn-check:checked + .btn-outline-success {
+  background:#198754 !important; border-color:#198754 !important; color:#fff !important;
+}
+.page-course-manage .btn-check:checked + .btn-outline-warning {
+  background:#ffc107 !important; border-color:#ffc107 !important; color:#212529 !important;
+}
+.page-course-manage .btn-check:checked + .btn-outline-danger {
+  background:#dc3545 !important; border-color:#dc3545 !important; color:#fff !important;
+}
+.page-course-manage .btn-check:checked + .btn-outline-secondary {
+  background:#6c757d !important; border-color:#6c757d !important; color:#fff !important;
+}
+
+/* 聚焦外框 */
+.page-course-manage .btn-check:focus + .btn,
+.page-course-manage .btn-check + .btn:focus {
+  box-shadow: 0 0 0 .2rem rgba(13,110,253,.25) !important;
+}
+
+/* 行動裝置微調 */
+@media (max-width: 480px) {
+  .page-course-manage #content { padding: 12px; }
+  .page-course-manage #course-list { grid-template-columns: 1fr; }
+  .page-course-manage .modal-like {
+    width: 96vw; max-height: 92vh;
+  }
+}

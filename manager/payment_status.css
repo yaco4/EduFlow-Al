@@ -1,0 +1,31 @@
+#content-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* 水平置中 */
+    justify-content: flex-start; /* 垂直靠上，如果內容不多可以調整為 center */
+    padding-top: 20px; /* 調整與導覽列的間距 */
+    min-height: calc(100vh - 60px - 50px); /* 確保內容區域至少佔滿畫面高度 (減去導覽列和頁尾的高度) */
+}
+
+.button-container {
+    display: flex;
+    gap: 20px; /* 調整按鈕之間的間距 */
+}
+
+.button-container button {
+    padding: 10px 20px;
+    font-size: 1.1rem;
+    cursor: pointer; /* 增加滑鼠懸停時的樣式 */
+}
+
+/* 用於顯示轉帳紀錄的容器，預設隱藏 */
+#transfer-records-container {
+    margin-top: 20px;
+    display: none; /* 預設隱藏 */
+    width: 100%; /* 讓表格佔滿容器寬度 */
+}
+
+#transfer-records-container iframe {
+    width: 100%;
+    min-height: 500px; /* 設定一個最小高度 */
+}

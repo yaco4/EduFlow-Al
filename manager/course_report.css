@@ -1,0 +1,50 @@
+/* 顯示圖表按鈕樣式（目前沒用到可保留） */
+#showChartBtn {
+  font-size: 14px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background-color: #3a8ee6;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+#showChartBtn:hover {
+  background-color: #2f6ecc;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* 淨收入長條圖容器：橫向延展，高度固定 */
+#incomeChartContainer {
+  width: 100%;
+  max-width: 100%;
+  height: 500px;           /* 固定高度，讓長條圖有空間 */
+  margin: 0 auto;
+  display: none;           /* 預設不顯示，按鈕切換 */
+}
+
+/* 學生人數圓餅圖容器：保持正方形，圓形比例正常 */
+#studentPieChartContainer {
+  width: 100%;
+  max-width: 650px;        /* 你可依螢幕大小調整 500~800 之間 */
+  aspect-ratio: 1 / 1;     /* 固定為正方形 */
+  margin: 24px auto;
+  display: none;           /* 預設不顯示，按鈕切換 */
+}
+
+/* Canvas 共通樣式 */
+canvas {
+  width: 100% !important;
+  height: 100% !important;
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+canvas:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}

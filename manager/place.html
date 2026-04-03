@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>地點管理</title>
+    <link rel="stylesheet" href="place_styles.css">
+</head>
+<body>
+    <h2>地點管理</h2>
+    <button class="button" onclick="openModal('location-modal')">新增地點</button>
+
+    <table id="location-table">
+        <thead>
+            <tr>
+                <th>編號</th>
+                <th>地點名稱</th>
+                <th>容納人數</th>
+                <th>狀態</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <!-- 地點新增 Modal -->
+    <div id="location-modal" class="modal" style="display:none;">
+        <div class="modal-container">
+            <span class="close" onclick="closeModal('location-modal')">&times;</span>
+            <h2>新增地點</h2>
+
+            <div class="modal-input-group">
+                <label for="modal-location-name"><span style="color: red;">*</span>地點名稱：</label>
+                <input type="text" id="modal-location-name" required>
+            </div>
+
+            <div class="modal-input-group">
+                <label for="modal-capacity"><span style="color: red;">*</span>容納人數：</label>
+                <input type="number" id="modal-capacity" min="1" required>
+
+            </div>
+
+            <div class="modal-input-group">
+                <label for="modal-location-status"><span style="color: red;">*</span>狀態：</label>
+                <select id="modal-location-status" required>
+                    <option value="0">🟢 可借用</option>
+                    <option value="1">⚠️ 維修中</option>
+                    <option value="2">🔴 使用中</option>
+                </select>
+                
+            </div>
+            
+            <div id="error-message" style="display:none; color: red; font-size: 14px;"></div>
+
+            <button class="button" type="button" onclick="addLocation()">確定</button>
+        </div>
+    </div>
+
+    <script src="place.js"></script>
+</body>
+</html>

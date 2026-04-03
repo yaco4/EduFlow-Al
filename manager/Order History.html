@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>訂單紀錄</title>
+    <style>
+        /*訂單表格*/
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        /*表頭、內容*/
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        /* 模態視窗（彈出視窗） */
+        .modal {
+            display: none;
+            /* 初始隱藏 */
+            position: fixed;
+            /* 固定在螢幕上 */
+            z-index: 1;
+            /* 確保在最上層 */
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            /* 半透明背景 */
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 20px;
+            margin: 10% auto;
+            width: 50%;
+            border-radius: 8px;
+            max-height: 80vh;
+            /* 限制最大高度 */
+            overflow-y: auto;
+            /* 啟用垂直滾動條 */
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .modal-body input,
+        .modal-body select {
+            width: 100%;
+            margin: 5px 0;
+            padding: 8px;
+        }
+
+        .modal-footer {
+            text-align: right;
+            margin-top: 10px;
+        }
+
+        .close {
+            cursor: pointer;
+            font-size: 22px;
+        }
+
+        .modal-body {
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>訂單紀錄</h2>
+    <input type="text" id="searchInput" placeholder="搜尋訂單..." onkeyup="searchOrders()">
+    <button onclick="addNewOrder()">新增訂單</button>
+    <!--  HTML 表格 -->
+    <table id="orderTable">
+        <thead>
+            <tr>
+                <th>訂單編號</th>
+                <th>訂購人姓名</th>
+                <th>訂購人電話</th>
+                <th>付款方式</th>
+                <th>購物清單</th>
+                <th>使用優惠券</th>
+                <th>折抵金額</th>
+                <th>應付金額</th>
+                <th>付款完成</th>
+                <th>查詢編號</th>
+                <th>付款完成時間</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <!-- 模態視窗 (新增/編輯訂單) -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span id="modalTitle">新增訂單</span>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editRowIndex">
+                <input type="text" id="orderNumber" placeholder="訂單編號">
+                <input type="text" id="recipientName" placeholder="訂購人姓名">
+                <input type="text" id="recipientPhone" placeholder="訂購人電話">
+                <select id="paymentMethod">
+                    <option value="轉帳">轉帳</option>
+                    <option value="LINE Pay">LINE Pay</option>
+                </select>
+                <input type="text" id="orderDetails" placeholder="購物清單">
+                <input type="text" id="couponCode" placeholder="使用優惠券 (可留空)">
+                <input type="number" id="discount" placeholder="折抵金額" value="0">
+                <input type="number" id="finalAmount" placeholder="應付金額">
+            </div>
+            <div class="modal-footer">
+                <button onclick="saveOrder()">儲存</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="productList"></div> <!-- 這裡會動態顯示商品 -->
+
+
+    <script>
+        const sheetID = "1l1z2SjSnskJXuVajnDhv88tYJ_-gByecKOvAvzSS2DU";
+        const sheetName = "轉帳";
+        const transferApiURL = `https://docs.google.com/spreadsheets/d/${sheetID}/gviz/tq?tqx=out:json&sheet=${sheetName}`;
+
+        // 取得已使用的轉帳紀錄 (存入 localStorage)
+        function getUsedTransfers() {
+            return JSON.parse(localStorage.getItem("usedTransfers") || "[]");
+        }
+
+        // 標記轉帳紀錄為已使用
+        function markTransferAsUsed(id) {
+            let usedTransfers = getUsedTransfers();
+            if (!usedTransfers.includes(id)) {
+                usedTransfers.push(id);
+                localStorage.setItem("usedTransfers", JSON.stringify(usedTransfers));
+            }
+        }
+
+        function formatDate(isoDate) {
+            if (!isoDate) return "";
+            let dateObj = new Date(isoDate);
+            return dateObj.toLocaleDateString("zh-TW", { year: 'numeric', month: '2-digit', day: '2-digit' });
+        }
+
+        // 讀取轉帳紀錄
+        async function fetchTransferRecords() {
+            try {
+                let response = await fetch("https://script.google.com/macros/s/AKfycbxa6I1WhYSJPzBOjzWLX4WVZTUmDFBBIzL3xDVmyGKzP-0Ttoq65EVEZwjm0WrbdBVk/exec");
+                let data = await response.json();
+
+                if (!Array.isArray(data) || data.length < 2) {
+                    console.error("❌ 轉帳紀錄格式錯誤");
+                    return [];
+                }
+
+                return data.slice(1).map(row => ({
+                    id: row[0],            // 編號
+                    time: row[1],          // 傳送時間
+                    userName: row[3],      // 用戶名稱
+                    amount: parseFloat(row[4]), // 轉出金額 (確保是數字)
+                    date: formatDate(row[5]), // 交易日期
+                    status: row[6]         // 狀態（需為"已處理"）
+                })).filter(record => record.status === "已處理");
+
+            } catch (error) {
+                console.error("❌ 讀取錯誤:", error);
+                return [];
+            }
+        }
+
+        //比對轉帳紀錄
+        async function matchTransfersWithOrders() {
+            console.log("🔄 開始比對轉帳紀錄...");
+            const transferRecords = await fetchTransferRecords();
+            if (transferRecords.length === 0) {
+                console.warn("⚠️ 沒有可匹配的轉帳紀錄");
+                return;
+            }
+
+            // 取得已經匹配的轉帳編號
+            let usedTransferIDs = new Set();
+            document.querySelectorAll("#orderTable tbody tr").forEach(row => {
+                const transferID = row.cells[9].textContent.trim();
+                if (transferID && transferID !== "待確認") {
+                    usedTransferIDs.add(transferID);
+                }
+            });
+
+            let matchedCount = 0;
+
+            document.querySelectorAll("#orderTable tbody tr").forEach(row => {
+                const orderNumber = row.cells[0].textContent;
+                const userName = row.cells[1].textContent;
+                const finalAmount = parseFloat(row.cells[7].textContent.replace("NT$", "").replace(",", ""));
+                const paymentMethod = row.cells[3].textContent;
+                const paymentStatus = row.cells[8].textContent;
+
+                // 只處理未付款 & 付款方式是轉帳的訂單
+                if (paymentStatus !== "待確認" || paymentMethod !== "轉帳") return;
+
+                // 找到符合條件的轉帳紀錄，且該筆轉帳編號尚未使用
+                const match = transferRecords.find(record =>
+                    record.userName === userName &&
+                    record.amount === finalAmount &&
+                    !usedTransferIDs.has(record.id) // 確保未重複使用
+                );
+
+                if (match) {
+                    row.cells[8].textContent = "已完成";  // 更新付款狀態
+                    row.cells[9].textContent = match.id;  // 記錄查詢編號
+                    row.cells[10].textContent = match.date; // 記錄付款完成時間
+
+                    usedTransferIDs.add(match.id); // 標記該筆轉帳已被使用
+                    matchedCount++;
+
+                    console.log(`✅ 訂單 ${orderNumber} 成功匹配轉帳紀錄 ${match.id}`);
+                }
+            });
+
+            if (matchedCount === 0) {
+                console.warn("⚠️ 沒有匹配到任何訂單");
+            }
+        }
+
+        // 每 30 秒檢查是否有新的轉帳紀錄
+        setInterval(matchTransfersWithOrders, 30000);
+
+
+        // 檢查訂單是否已經存在於表格中
+        function isOrderExists(orderNumber) {
+            const tableRows = document.querySelectorAll("#orderTable tbody tr");
+            return Array.from(tableRows).some(row => row.cells[0].textContent === orderNumber);
+        }
+
+        //搜尋訂單
+        function searchOrders() {
+            let input = document.getElementById("searchInput").value.toLowerCase();
+            document.querySelectorAll("#orderTable tbody tr").forEach(row => {
+                row.style.display = row.innerText.toLowerCase().includes(input) ? "" : "none";
+            });
+        }
+
+        //新增訂單
+        function addNewOrder() {
+            const orderNumber = prompt("請輸入訂單編號:");
+            if (!orderNumber) return;
+
+            const recipientName = prompt("請輸入訂購人姓名:");
+            const recipientPhone = prompt("請輸入訂購人電話:");
+            const paymentMethod = prompt("請輸入付款方式（轉帳 / LINE Pay）:");
+            const orderDetails = prompt("請輸入購物清單:");
+            const couponCode = prompt("請輸入使用的優惠券（若無則留空）:");
+            const discount = parseFloat(prompt("請輸入折抵金額（若無則輸入 0）:")) || 0;
+            const finalAmount = parseFloat(prompt("請輸入應付金額:"));
+
+            if (!recipientName || !recipientPhone || !paymentMethod || isNaN(finalAmount)) {
+                alert("輸入錯誤，請重新嘗試！");
+                return;
+            }
+
+            const tableBody = document.querySelector("#orderTable tbody");
+            const newRow = tableBody.insertRow();
+            newRow.innerHTML = `
+                <td>${orderNumber}</td>
+                <td>${recipientName}</td>
+                <td>${recipientPhone}</td>
+                <td>${paymentMethod}</td>
+                <td>${orderDetails.replace(/\n/g, '<br>')}</td>
+                <td>${couponCode || '無'}</td>
+                <td>${discount > 0 ? 'NT$' + discount : '無'}</td>
+                <td>NT$${finalAmount.toLocaleString()}</td>
+                <td>待確認</td>
+                <td>待確認</td>
+                <td>待確認</td>
+                <td>
+                    <button onclick="editOrder(this)">編輯</button>
+                    <button onclick="deleteOrder(this)">刪除</button>
+                </td>
+            `;
+        }
+
+        //打開訂單編輯視窗
+        function openModal(row = null) {
+            document.getElementById("orderModal").style.display = "block";
+            document.getElementById("editRowIndex").value = row ? row.rowIndex : "";
+
+            if (row) {
+                document.getElementById("modalTitle").textContent = "編輯訂單";
+                document.getElementById("orderNumber").value = row.cells[0].textContent;
+                document.getElementById("recipientName").value = row.cells[1].textContent;
+                document.getElementById("recipientPhone").value = row.cells[2].textContent;
+                document.getElementById("paymentMethod").value = row.cells[3].textContent;
+                document.getElementById("couponCode").value = row.cells[5].textContent === '無' ? '' : row.cells[5].textContent;
+                document.getElementById("discount").value = parseFloat(row.cells[6].textContent.replace("NT$", "").trim()) || 0;
+                document.getElementById("finalAmount").value = parseFloat(row.cells[7].textContent.replace("NT$", "").trim()) || 0;
+
+                // 解析購物清單
+                const orderDetailsText = row.cells[4].innerHTML || "";
+                const selectedItems = orderDetailsText.split("<br>").map(item => {
+                    let parts = item.split(" × ");
+                    return { name: parts[0].trim(), quantity: parseInt(parts[1]) || 1 };
+                });
+
+                // **顯示可選的商品**
+                generateProductList(selectedItems);
+            } else {
+                document.getElementById("modalTitle").textContent = "新增訂單";
+                document.querySelectorAll(".modal-body input").forEach(input => input.value = "");
+                document.getElementById("discount").value = "0";
+                document.getElementById("finalAmount").value = "";
+                generateProductList([]); // **清空購物清單**
+            }
+        }
+
+
+
+
+        // 生成商品選擇區塊
+        function generateProductList(selectedItems) {
+            const productList = document.getElementById("productList"); // 確保這個 `<div>` 存在
+            productList.innerHTML = ""; // 清空現有內容
+
+            products.forEach((product, index) => {
+                let selectedItem = selectedItems.find(item => item.name === product.name);
+                let quantity = selectedItem ? selectedItem.quantity : 0;
+
+                const itemHTML = `
+        <div class="product-item">
+            <input type="checkbox" id="product_${index}" value="${product.name}" ${quantity > 0 ? "checked" : ""} onchange="toggleQuantity(${index})">
+            <label for="product_${index}">${product.name} (NT$${product.price})</label>
+            <input type="number" id="quantity_${index}" value="${quantity}" min="1" max="10" ${quantity === 0 ? "disabled" : ""} onchange="updateTotal()">
+        </div>
+    `;
+
+                productList.innerHTML += itemHTML;
+            });
+
+            // **確保金額會自動計算**
+            updateTotal();
+        }
+
+        function toggleQuantity(index) {
+            const checkbox = document.getElementById(`product_${index}`);
+            const quantityInput = document.getElementById(`quantity_${index}`);
+
+            if (checkbox.checked) {
+                quantityInput.disabled = false;
+                quantityInput.value = 1; // **預設數量為 1**
+            } else {
+                quantityInput.disabled = true;
+                quantityInput.value = "";
+            }
+
+            updateTotal();
+        }
+
+        // 更新應付金額
+        function updateTotal() {
+            let totalAmount = 0;
+            let orderDetails = [];
+
+            products.forEach((product, index) => {
+                const checkbox = document.getElementById(`product_${index}`);
+                const quantityInput = document.getElementById(`quantity_${index}`);
+
+                if (checkbox.checked) {
+                    let quantity = parseInt(quantityInput.value) || 1;
+                    totalAmount += product.price * quantity;
+                    orderDetails.push(`${product.name} × ${quantity}`);
+                }
+            });
+
+            // 更新應付金額
+            document.getElementById("finalAmount").value = totalAmount;
+            document.getElementById("orderDetails").value = orderDetails.join("<br>");
+        }
+
+
+        //modal
+        function closeModal() {
+            document.getElementById("orderModal").style.display = "none";
+        }
+
+
+        function openEditModal(data) {
+            document.getElementById('discount_amount').value = data.discount || "0"; // 折抵金額
+            document.getElementById('total_amount').value = data.total || "0"; // 應付金額
+        }
+
+        //儲存訂單
+        function saveOrder() {
+            const editRowIndex = document.getElementById("editRowIndex").value;
+            const orderNumber = document.getElementById("orderNumber").value.trim();
+            const recipientName = document.getElementById("recipientName").value.trim();
+            const recipientPhone = document.getElementById("recipientPhone").value.trim();
+            const paymentMethod = document.getElementById("paymentMethod").value.trim();
+            const orderDetails = document.getElementById("orderDetails").value.trim();
+            const couponCode = document.getElementById("couponCode").value.trim();
+            const discount = parseFloat(document.getElementById("discount").value) || 0;
+            const finalAmount = parseFloat(document.getElementById("finalAmount").value) || 0;
+
+            if (!orderNumber || !recipientName || !recipientPhone || isNaN(finalAmount)) {
+                alert("請填寫所有必要欄位！");
+                return;
+            }
+
+            if (editRowIndex) {
+                // 編輯現有訂單
+                const table = document.getElementById("orderTable");
+                const row = table.rows[editRowIndex];
+
+                row.cells[0].textContent = orderNumber;
+                row.cells[1].textContent = recipientName;
+                row.cells[2].textContent = recipientPhone;
+                row.cells[3].textContent = paymentMethod;
+                row.cells[4].innerHTML = orderDetails;
+                row.cells[5].textContent = couponCode || "無";
+                row.cells[6].textContent = discount > 0 ? "NT$" + discount : "無";
+                row.cells[7].textContent = "NT$" + finalAmount.toLocaleString();
+            } else {
+                // 新增新訂單
+                const tableBody = document.querySelector("#orderTable tbody");
+                const newRow = tableBody.insertRow();
+                newRow.innerHTML = `
+            <td>${orderNumber}</td>
+            <td>${recipientName}</td>
+            <td>${recipientPhone}</td>
+            <td>${paymentMethod}</td>
+            <td>${orderDetails.replace(/\n/g, '<br>')}</td>
+            <td>${couponCode || '無'}</td>
+            <td>${discount > 0 ? 'NT$' + discount : '無'}</td>
+            <td>NT$${finalAmount.toLocaleString()}</td>
+            <td>待確認</td>
+            <td>待確認</td>
+            <td>待確認</td>
+            <td>
+                <button onclick="editOrder(this)">編輯</button>
+                <button onclick="deleteOrder(this)">刪除</button>
+            </td>
+        `;
+            }
+
+            closeModal();
+        }
+
+
+        //刪除訂單
+        function deleteOrder(button) {
+            if (confirm("確定要刪除此訂單嗎？")) {
+                const row = button.parentElement.parentElement;
+                row.remove();
+            }
+        }
+
+        //編輯訂單
+        function editOrder(button) {
+            const row = button.parentElement.parentElement;
+            openModal(row);
+        }
+
+        //更新訂單歷史紀錄
+        async function updateOrderHistory(orderData) {
+            if (!orderData || !orderData.orderNumber) return; // 避免處理空訂單
+            if (isOrderExists(orderData.orderNumber)) return; // 如果訂單已存在，則不再添加
+
+            const tableBody = document.querySelector("#orderTable tbody");
+            const newRow = tableBody.insertRow();
+            newRow.innerHTML = `
+                <td>${orderData.orderNumber}</td>
+                <td>${orderData.recipientName}</td>
+                <td>${orderData.recipientPhone}</td>
+                <td>${orderData.paymentMethod}</td>
+                <td>${orderData.orderDetails.replace(/\n/g, '<br>')}</td>
+                <td>${orderData.couponCode || '無'}</td>
+                <td>${orderData.discount > 0 ? 'NT$' + orderData.discount : '無'}</td>
+                <td>NT$${orderData.finalAmount.toLocaleString()}</td>
+                <td>待確認</td>
+                <td>待確認</td>
+                <td>待確認</td>
+                <td>
+                    <button onclick="editOrder(this)">編輯</button>
+                    <button onclick="deleteOrder(this)">刪除</button>
+                </td>
+            `;
+
+            // 確保按鈕能夠正確觸發事件
+            newRow.querySelectorAll('button').forEach(button => {
+                button.addEventListener('click', (event) => {
+                    if (event.target.innerText === '編輯') {
+                        editOrder(event.target);
+                    } else if (event.target.innerText === '刪除') {
+                        deleteOrder(event.target);
+                    }
+                });
+            });
+
+            // 進行轉帳紀錄的匹配 (如果付款方式是轉帳)
+            if (orderData.paymentMethod === "轉帳") {
+                const transferRecords = await fetchTransferRecords();
+                const usedTransfers = getUsedTransfers();
+
+                const match = transferRecords.find(record =>
+                    record.userName === orderData.recipientName &&
+                    record.amount == orderData.finalAmount &&
+                    !usedTransfers.includes(record.id) // 避免重複使用
+                );
+
+                if (match) {
+                    newRow.cells[8].textContent = "已成功";
+                    newRow.cells[9].textContent = match.id;
+                    newRow.cells[10].textContent = match.date;
+
+                    // 標記這筆轉帳紀錄為已使用
+                    markTransferAsUsed(match.id);
+                }
+            }
+        }
+
+        // 監聽 localStorage 變化 (當有新的訂單時觸發)
+        window.addEventListener('storage', async function (event) {
+            if (event.key === 'orderHistoryUpdated') {
+                const orderData = JSON.parse(localStorage.getItem('orderHistory'));
+                if (orderData) {
+                    alert(`新的訂單已收到！\n訂單編號: ${orderData.orderNumber}\n付款方式: ${orderData.paymentMethod}\n應付金額: NT$${orderData.finalAmount}`);
+                    updateOrderHistory(orderData);
+                }
+            }
+        });
+
+    </script>
+</body>
+
+</html>

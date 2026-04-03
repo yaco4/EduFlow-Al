@@ -1,0 +1,21 @@
+/* 讓 body 使用 flex 排版，確保 Sidebar + 內容區塊排列 */
+body {
+    background: linear-gradient( #dae5f5, #607BA1,#6A83A6);
+    display: flex;
+    margin: 0;
+    height: 100%;
+    overflow: auto;
+
+}
+
+
+/* 內容區塊 - 讓內容區塊有正確的寬度 */
+#content {
+    flex-grow: 1;
+    margin-left: 250px;
+    padding: 20px;
+    min-height: 100vh; /* 讓內容至少填滿畫面 */
+    overflow-y: auto;
+
+}
+

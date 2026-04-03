@@ -1,0 +1,134 @@
+/* ===============================
+   版面變數（可依實際調整）
+   =============================== */
+:root{
+  --sidebar-w: 250px;   /* 側邊欄寬度 */
+  --footer-h: 60px;     /* footer 高度 */
+  --page-bg: #A4AC86;
+  --sidebar-bg: #656D4A;
+  --footer-bg: #414833;
+}
+
+/* 讓頁面內容填滿整個視窗 */
+html, body{
+  height: 100%;
+  margin: 0;
+  background-color: var(--page-bg);
+}
+
+/* 如果你需要用 Flex 包整個頁面才加，否則可不設 */
+body{
+  display: block;               /* ← 避免和固定 sidebar 交錯造成怪異捲動 */
+}
+
+/* ===============================
+   側邊欄
+   =============================== */
+.sidebar{
+  width: var(--sidebar-w);
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  padding-top: 20px;
+  background-color: var(--sidebar-bg);
+  z-index: 1020;                /* 高於內容、低於 modal/backdrop */
+}
+
+/* 讓側邊欄內容可滑動（當連結過多時可上下捲動） */
+.sidebar{
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch; /* 平滑滾動 (iOS) */
+  max-height: 100vh;
+}
+
+/* Sidebar 內元素 */
+.sidebar h2{
+  margin-bottom: 15px;
+  color: #fff;
+}
+.sidebar hr{ margin-bottom: 15px; }
+.sidebar .nav-link{
+  font-size: 18px;
+  padding: 12px;
+  display: block;
+  transition: .3s;
+  color: #fff;
+  text-decoration: none;
+}
+.sidebar .nav-link:hover{
+  background-color: #F4D58D;
+  border-radius: 5px;
+  color: #333;
+}
+
+/* ===============================
+   主要內容區
+   =============================== */
+#content{
+  /* 讓內容避開固定在左側的 sidebar */
+  margin-left: var(--sidebar-w);
+  min-height: 100vh;
+
+  /* 預留 footer 空間，避免被蓋住 */
+  padding: 20px;
+  padding-bottom: calc(var(--footer-h) + 24px);
+
+  box-sizing: border-box;
+}
+
+/* ===============================
+   頁尾（固定在底部且不重疊 sidebar）
+   =============================== */
+.footer {
+  position: fixed;
+  left: var(--sidebar-w);
+  right: 0;
+  bottom: 0;
+  height: var(--footer-h);
+
+  background-color: var(--footer-bg);
+  color: #fff;
+
+  /* 🔸 Flex 置中：讓內容在區塊內水平與垂直都置中 */
+  display: flex;
+  align-items: center;   /* 垂直置中 */
+  justify-content: center; /* 水平置中 */
+
+  text-align: center;
+  z-index: 1030;
+}
+
+/* ===============================
+   與 Bootstrap 模態層級協調（確保不被 footer 蓋）
+   =============================== */
+.modal-backdrop{ z-index: 1040 !important; }
+.modal{ z-index: 1050 !important; }
+
+/* ===============================
+   RWD：如果小螢幕會收起/覆蓋 sidebar
+   下面假設 <= 992px 時 sidebar 不固定寬度
+   =============================== */
+@media (max-width: 992px){
+  .sidebar{
+    position: fixed;
+    transform: translateX(0);   /* 若有做抽屜式可在這裡控制 */
+    width: var(--sidebar-w);
+  }
+  #content{
+    margin-left: var(--sidebar-w); /* 若小螢幕會隱藏 sidebar，就把這行改成 0 */
+    padding-bottom: calc(var(--footer-h) + 16px);
+  }
+  .footer{
+    left: var(--sidebar-w);      /* 若小螢幕隱藏 sidebar，這行改成 left: 0; */
+    right: 0;
+    height: var(--footer-h);
+  }
+}
+
+/* 極小螢幕（如果 sidebar 完全隱藏） */
+@media (max-width: 576px){
+  /* 若你在小螢幕把 sidebar 關掉，請取消註解下面兩行 */
+  /* #content{ margin-left: 0; } */
+  /* .footer{ left: 0; } */
+}

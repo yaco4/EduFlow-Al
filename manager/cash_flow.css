@@ -1,0 +1,42 @@
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background: #f9f9f9;
+  }
+  
+  h1 {
+    color: #333;
+  }
+  
+  .filter-buttons {
+    margin-bottom: 15px;
+  }
+  
+  .filter-buttons button {
+    padding: 8px 16px;
+    margin-right: 10px;
+    background-color: #e0f7fa;
+    border: 1px solid #ccc;
+    cursor: pointer;
+  }
+  
+  .filter-buttons button:hover {
+    background-color: #b2ebf2;
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+  }
+  
+  th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+  }
+  
+  th {
+    background-color: #e0f7fa;
+  }
+  

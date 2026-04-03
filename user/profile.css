@@ -1,0 +1,124 @@
+/* profile.css */
+
+.profile-section {
+    padding: 40px 0;
+}
+
+.breadcrumb {
+    background-color: transparent;
+    padding: 0.75rem 1rem;
+    margin-bottom: 2rem;
+    border-radius: 0.25rem;
+}
+
+.profile-header {
+    margin-bottom: 2rem;
+    padding: 2rem 0;
+}
+
+.profile-avatar {
+    background-color: #e9ecef;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.profile-avatar i {
+    font-size: 3rem;
+    color: #6c757d;
+}
+
+.card-effect {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.card-effect:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.form-section {
+    background-color: #fff;
+    padding: 2rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #dee2e6;
+    color: #343a40;
+}
+
+.nav-tabs .nav-link {
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.25rem 0.25rem 0 0;
+    font-weight: 500;
+}
+
+.nav-tabs .nav-link.active {
+    background-color: #fff;
+    border-bottom-color: #fff;
+    box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.03);
+}
+
+.nav-tabs .nav-link:not(.active):hover {
+    border-color: #e9ecef #e9ecef #dee2e6;
+    background-color: #f8f9fa;
+}
+
+.password-strength-meter {
+    margin-top: 10px;
+}
+
+.password-strength-meter .progress {
+    height: 8px;
+    border-radius: 4px;
+}
+
+.btn-primary {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+.btn-primary:hover {
+    background-color: #0b5ed7;
+    border-color: #0a58ca;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    border-color: #6c757d;
+}
+
+.btn-secondary:hover {
+    background-color: #5c636a;
+    border-color: #565e64;
+}
+
+.input-group-text {
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .profile-avatar {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .profile-avatar i {
+        font-size: 2.5rem;
+    }
+    
+    .form-section {
+        padding: 1.5rem;
+    }
+}

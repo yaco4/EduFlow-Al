@@ -1,0 +1,214 @@
+/* ===== 課程審核 - 版面與按鈕美化 ===== */
+:root{
+  --bg:#f6f4f9;
+  --panel:#ffffff;
+  --ink:#2c2f36;
+  --muted:#8b8ea1;
+
+  --primary:#5376b3;
+  --primary-600:#5376b3;
+  --primary-700:#5376b3;
+
+  --success:#2ecc71;
+  --warning:#f39c12;
+  --danger:#e74c3c;
+  --slate:#6c7a89;
+
+  --ring:#e6e3f3;
+  --radius:16px;
+  --shadow:0 10px 24px rgba(46,45,72,.08), 0 3px 8px rgba(46,45,72,.06);
+}
+
+
+
+/* ===== 篩選列：卡片 + 黏在導覽列下方 ===== */
+.filter-form{
+  position: sticky;
+  top: 64px; /* 視你的 navbar 高度微調 */
+  z-index: 5;
+  display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:center;
+  background: var(--panel);
+  border:1px solid var(--ring);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+  margin: 18px 0 22px;
+}
+.filter-form label{
+  display:flex; align-items:center; gap:8px;
+  color:#4f5160; font-size:14px;
+}
+.filter-form input[type="text"],
+.filter-form input[type="month"]{
+  border:1px solid var(--ring);
+  background:#fbfbfe;
+  padding:8px 10px; border-radius:10px; font-size:14px;
+  outline: none; transition: border .15s, box-shadow .15s;
+}
+.filter-form input:focus{
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(109,98,195,.15);
+}
+.filter-form button{
+  border:none; border-radius:12px; padding:10px 16px; font-weight:600; font-size:14px;
+  background: var(--primary); color:#fff; box-shadow: 0 4px 10px rgba(109,98,195,.28);
+  cursor:pointer; transition: transform .08s ease, filter .15s;
+}
+.filter-form button:hover{ filter: brightness(1.04); }
+.filter-form button:active{ transform: translateY(1px); }
+.filter-form button + button{
+  background:#eff0f6; color:#4b4e63; box-shadow:none; border:1px solid var(--ring);
+}
+.filter-form button + button:hover{ filter:none; background:#f6f6fb; }
+
+/* ===== 頁籤按鈕（未審核/通過/退回/回收站） ===== */
+.scroll-btns{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:18px 0 26px; }
+.scroll-btns .tab-switch{
+  --btn-bg:#f4f3fb;
+  display:inline-flex; align-items:center; gap:8px;
+  padding:10px 14px; border-radius:999px; border:1px solid var(--ring);
+  background: var(--btn-bg); color:#494d66; font-weight:700; letter-spacing:.2px;
+  cursor:pointer; box-shadow: 0 3px 10px rgba(59,56,94,.06);
+  transition: background .15s, transform .08s ease, box-shadow .15s;
+}
+.scroll-btns .tab-switch:hover{ transform: translateY(-1px); box-shadow: 0 6px 16px rgba(59,56,94,.09); }
+.scroll-btns .tab-switch.active{
+  background: linear-gradient(180deg, var(--primary) 0%, var(--primary-600) 100%);
+  color:#fff; border-color: transparent;
+}
+.scroll-btns .pill{
+  display:inline-block; min-width:22px; padding:2px 8px; line-height:18px;
+  border-radius:999px; font-size:12px; font-weight:800;
+  background:#fff; color:var(--primary-700);
+}
+.scroll-btns .tab-switch.active .pill{ background:rgba(255,255,255,.22); color:#fff; border:1px solid rgba(255,255,255,.35); }
+
+/* ===== 區塊標題 ===== */
+.section-title{
+  background: linear-gradient(90deg, var(--primary-700), var(--primary-600));
+  color:#fff; padding:14px 18px; border-radius:14px; margin-bottom:14px; font-weight:800;
+  box-shadow: 0 6px 16px rgba(76,67,155,.18);
+}
+
+/* ===== 訂單卡片 ===== */
+.orders-section{ margin-bottom:46px; }
+
+.order-block{
+  background: var(--panel);
+  border:1px solid var(--ring);
+  border-radius: var(--radius);
+  padding:18px; margin-bottom:16px;
+  box-shadow: var(--shadow);
+  position:relative; overflow:hidden;
+  transition: transform .12s ease, box-shadow .15s ease;
+}
+.order-block:hover{ transform: translateY(-2px); box-shadow: 0 14px 32px rgba(46,45,72,.14); }
+.order-block h4{ margin:0 0 10px; color: var(--primary-700); font-weight:800; }
+
+/* 左側彩色標示（依 mem_result） */
+.order-block::before{
+  content:""; position:absolute; left:0; top:0; bottom:0; width:6px; border-radius:6px 0 0 6px;
+  background: var(--slate);
+}
+.order-block[data-mem-result="0"]::before{ background: var(--warning); }
+.order-block[data-mem-result="1"]::before{ background: var(--success); }
+.order-block[data-mem-result="2"]::before{ background: var(--danger); }
+
+/* 表格 */
+table{ width:100%; border-collapse: collapse; margin-top:12px; font-size:14px; }
+th,td{ border:1px solid #eceaf6; padding:10px 12px; }
+th{ background:#faf9ff; color:#45466a; font-weight:800; }
+
+/* 按鈕（通過/收回/建議/刪除） */
+.btn-approve,.btn-revert,.btn-suggest,.btn-delete{
+  appearance:none; border:none; outline:none; user-select:none;
+  padding:10px 14px; border-radius:12px; font-weight:800; letter-spacing:.2px;
+  color:#fff; cursor:pointer; box-shadow: 0 5px 14px rgba(0,0,0,.08);
+  transition: transform .08s ease, filter .15s;
+}
+.btn-approve{ background:linear-gradient(180deg, #2ecc71, #25b566); }
+.btn-revert { background:linear-gradient(180deg, #6c7a89, #5c6874); }
+.btn-suggest{ background:linear-gradient(180deg, #f39c12, #dd8a0e); }
+.btn-delete { background:linear-gradient(180deg, #e74c3c, #cf3f30); }
+.btn-approve:hover,.btn-revert:hover,.btn-suggest:hover,.btn-delete:hover{ filter:brightness(1.05); }
+.btn-approve:active,.btn-revert:active,.btn-suggest:active,.btn-delete:active{ transform: translateY(1px); }
+
+/* 退回原因區塊 */
+.return-note{
+  margin-top:12px; padding:12px; border-radius:12px;
+  background:#fff2f0; border:1px solid #ffd6d0; color:#b62917;
+}
+
+/* 進場高亮動畫 */
+.highlight{ animation: highlightAnim 1.2s ease; }
+@keyframes highlightAnim{ 0%{background:#fffbe6;} 100%{background:transparent;} }
+
+/* RWD 表格簡化 */
+@media (max-width: 768px){
+  .filter-form{ justify-content:flex-start; }
+  table, thead, tbody, th, td, tr{ display:block; }
+  th{ position:sticky; top:0; z-index:1; }
+  td{ border:none; border-bottom:1px solid #eee; padding-left:0; }
+}
+
+/* 商品資訊區塊標籤 + 卡片 */
+.product-info-block {
+  margin-top: 6px;
+}
+
+.product-info-label {
+  margin-bottom: 4px;
+}
+
+/* 課程資訊卡片（類似前台顯示方式） */
+.course-info-card {
+  background: #fafafa;
+  border-radius: 8px;
+  border: 1px solid #eeeeee;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+
+.course-title {
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.course-meta-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+}
+
+.course-meta-list li {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+
+.course-meta-list li i {
+  margin-right: 6px;
+  margin-top: 2px;
+  min-width: 16px;
+}
+
+.course-meta-list li span {
+  flex: 1;
+}
+
+.course-raw {
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: normal;
+}
+.course-raw-html {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.course-raw-html > div {
+  margin-bottom: 2px;
+}

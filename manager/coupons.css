@@ -1,0 +1,203 @@
+/* coupons.css － 修正版 */
+
+:root{
+  --sidebar-w: 250px;
+  --primary: #b68d67;
+  --primary-dark:#8b5e3c;
+  --accent:#c8a27c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--bg);
+  margin: 0;
+  padding: 0;
+  color: #222;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 20px 0;
+  color: var(--primary-dark);
+  text-align: center;
+}
+
+.sidebar, #sidebar {
+  position: fixed;
+  top: 0; left: 0;
+  width: var(--sidebar-w);
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 1000;
+}
+#content {
+  margin-left: var(--sidebar-w);
+  padding: 20px;
+  min-height: 100vh;
+  background-color: var(--bg);
+}
+@media (max-width: 991.98px){ #content{ margin-left: 0; } }
+
+.form-wrapper{
+  max-width: 1100px;
+  margin: 0 auto;
+  background: rgba(255,255,255,.85);
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,.06);
+}
+.form-row{
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.form-row label{
+  flex: 0 0 150px;
+  text-align: left;
+  font-weight: 600;
+  margin-top: 6px;
+}
+.form-row .field{ flex: 1 1 auto; }
+
+input[type="text"],
+input[type="number"],
+input[type="datetime-local"],
+select, textarea{
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fff;
+}
+textarea{ min-height: 100px; }
+
+.select2-container{ width: 100% !important; }
+.select2-dropdown{ z-index: 2000 !important; }
+.select2-container .select2-selection--multiple{ min-height: 38px; }
+
+.form-hint{ font-size: .9em; color: #777; margin-left: 150px; }
+
+@media (max-width: 768px){
+  .form-row{ flex-direction: column; }
+  .form-row label{ width: 100%; margin: 0 0 6px 0; }
+  .form-hint{ margin-left: 0; }
+}
+
+.search-container{
+  margin: 0 auto 15px;
+  width: min(400px, 90%);
+}
+
+.table-container{ width: 100%; overflow-x: auto; margin-top: 16px; position: relative; z-index: 1; }
+table{
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+}
+table th{
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+}
+table th, table td{
+  padding: 10px 12px;
+  text-align: center;
+  border: 1px solid #e6e6e6;
+}
+table tbody tr:nth-child(even){ background: #f9f9f9; }
+table tbody tr:hover{ background: #f1eee9; }
+
+.btn{
+  display: inline-block;
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 16px;
+  cursor: pointer;
+  background: var(--primary);
+  color: #fff;
+  transition: .2s;
+}
+.btn:hover{ background: var(--primary-dark); }
+.btn-secondary{ background: #888; }
+.btn-secondary:hover{ background: #666; }
+
+.required{ color: red; margin-left: 3px; }
+
+
+/* ✅ 會員與學生 checkbox 容器美化 */
+#member-checkbox-container,
+#student-checkbox-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;              /* 上下 8px、左右 16px 間距 */
+  max-height: 250px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  padding: 10px;
+  border-radius: 6px;
+  background-color: #fff;
+}
+
+/* ✅ 單個 checkbox */
+#member-checkbox-container label,
+#student-checkbox-container label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  flex: 0 0 calc(33.333% - 16px); /* 一列三個（自動換行） */
+  box-sizing: border-box;
+}
+
+/* ✅ hover 效果 */
+#member-checkbox-container label:hover,
+#student-checkbox-container label:hover {
+  background-color: #f8f9fa;
+}
+
+.form-row {
+  margin-bottom: 16px;
+}
+.form-row label {
+  font-weight: 600;
+  color: #2e352a;
+  margin-bottom: 5px;
+}
+
+#member-checkbox-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  max-height: 250px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  padding: 10px;
+  border-radius: 6px;
+  background-color: #fff;
+}
+
+.member-item {
+  flex: 0 0 calc(25% - 16px);
+}
+
+/* ✅ 強制讓搜尋能控制顯示 */
+#member-checkbox-container .member-item[style*="display: none"],
+#student-checkbox-container .student-item[style*="display: none"] {
+  display: none !important;
+}
+#member-checkbox-container .member-item[style*="display: none"],
+#student-checkbox-container .student-item[style*="display: none"] {
+  display: none !important;
+}

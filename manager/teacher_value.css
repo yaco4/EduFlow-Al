@@ -1,0 +1,103 @@
+/* 📊 圖表樣式 */
+#ratioChart {
+  width: 100% !important;
+  max-width: 700px;
+  height: 400px !important;
+  margin: 20px auto;
+  display: none; /* 預設隱藏 */
+}
+
+/* Canvas 圖表統一樣式 */
+canvas {
+  width: 100% !important;
+  max-width: 700px;
+  height: 400px !important;
+  margin: 20px auto;
+  background-color: #fefefe;
+  border-radius: 8px;
+  padding: 12px;
+  display: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* 🌈 頁面主體 */
+body {
+  background-color: #f8f9fa;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #212529;
+}
+
+/* 🧾 表格主題樣式 */
+table.table {
+  width: 100%;
+  table-layout: fixed;   /* 讓寬度平均 */
+  text-align: center;
+  border-collapse: collapse;
+}
+
+table.table thead.table-dark th {
+  background-color: #343a40;
+  color: #fff;
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* 📏 平均欄寬分配（6 欄） */
+table.table th:nth-child(1),
+table.table td:nth-child(1) {
+  width: 18%;
+}
+
+table.table th:nth-child(2),
+table.table td:nth-child(2) {
+  width: 15%;
+}
+
+table.table th:nth-child(3),
+table.table td:nth-child(3) {
+  width: 17%;
+}
+
+table.table th:nth-child(4),
+table.table td:nth-child(4) {
+  width: 15%;
+}
+
+table.table th:nth-child(5),
+table.table td:nth-child(5) {
+  width: 15%;
+}
+
+table.table th:nth-child(6),
+table.table td:nth-child(6) {
+  width: 20%;
+}
+
+/* 🧩 表格內容美化 */
+table.table tbody td {
+  text-align: center;
+  vertical-align: middle;
+  word-wrap: break-word;
+  padding: 10px;
+}
+
+/* 🪶 滑過列時的效果 */
+table.table tbody tr:hover {
+  background-color: #f1f3f5;
+  transition: background-color 0.2s ease;
+}
+
+/* 💡 卡片統一風格 */
+.card {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  padding: 16px;
+}
+
+.card-title {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  color: #343a40;
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>課程管理</title>
+    <link rel="stylesheet" href="course_styles.css">
+   
+</head>
+<body>
+
+    <h2>課程管理</h2>
+    <button class="button" onclick="openModal('course-modal')">新增課程</button>
+    
+    <!-- 課程列表 -->
+    <table id="course-table">
+        <thead>
+            <tr>
+                <th>編號</th>
+                <th>課程名稱</th>
+                <th>價格</th>
+                <th>地點</th> 
+                <th>老師</th> 
+                <th>上課日期(週)</th>
+                <th>上課開始時間</th>
+                <th>上課結束時間</th>
+                <th>狀態</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody id="course-list">
+            <!-- 課程資料將顯示在這裡 -->
+        </tbody>
+    </table>
+
+    <!-- 課程新增/編輯 Modal -->
+    <div id="course-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('course-modal')">&times;</span>
+            <h2 id="modal-title">新增課程</h2> <!-- 動態標題 -->
+
+            <label for="modal-course-name"><span style="color: red;">*</span>課程名稱：</label>
+            <input type="text" id="modal-course-name">
+
+            <label for="modal-price"><span style="color: red;">*</span>價格：</label>
+            <input type="number" id="modal-price">
+
+            <label for="modal-place"><span style="color: red;">*</span>地點：</label>
+            <select id="modal-place" class="searchable-select">
+                <option value="">請選擇地點</option>
+            </select>
+
+            <label for="modal-teacher"><span style="color: red;">*</span>老師：</label>
+            <select id="modal-teacher" class="searchable-select">
+                <option value="">請選擇老師</option>
+            
+            </select>
+
+            
+            <!-- 上課日期（複選框） -->
+            <label><span style="color: red;">*</span>上課日期(週)：</label>
+            <div class="course-days">
+                <label><input type="checkbox" value="1" id="day-mon">星期一</label>
+                <label><input type="checkbox" value="2" id="day-tue">星期二</label>
+                <label><input type="checkbox" value="3" id="day-wed">星期三</label>
+                <label><input type="checkbox" value="4" id="day-thu">星期四</label>
+                <label><input type="checkbox" value="5" id="day-fri">星期五</label>
+                <label><input type="checkbox" value="6" id="day-sat">星期六</label>
+                <label><input type="checkbox" value="7" id="day-sun">星期日</label>
+            </div>
+
+            <label for="modal-start-time"><span style="color: red;">*</span>上課開始時間：</label>
+            <input type="time" id="modal-start-time" >
+
+            <label for="modal-end-time"><span style="color: red;">*</span>上課結束時間：</label>
+            <input type="time" id="modal-end-time" >
+
+            <label for="modal-course-status"><span style="color: red;">*</span>狀態：</label>
+            <select id="modal-course-status">
+                <option value="0">✅開課中</option>
+                <option value="1">🚫停課中</option>
+                <option value="2">❌已刪除</option>
+            </select>
+
+            <button id="save-button" class="button" type="button" onclick="addCourse()">
+                <span id="save-button-text">確定新增</span>
+            </button>
+            
+        </div>
+    </div>
+    <script src="course.js"></script>
+</body>
+</html>

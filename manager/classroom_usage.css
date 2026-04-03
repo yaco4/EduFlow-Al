@@ -1,0 +1,28 @@
+body {
+  background-color: #f9f9f9;
+}
+
+h2 {
+  font-weight: bold;
+}
+
+.table th, .table td {
+  vertical-align: middle;
+  text-align: center;
+}
+
+/* 按鈕列強制水平排列與樣式調整 */
+.btn-row .btn {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 0.5rem;
+  white-space: nowrap !important;
+  padding: 0.45rem 0.9rem !important;
+  min-width: 140px;
+}
+
+/* 小螢幕：減少最小寬度讓按鈕能放更多 */
+@media (max-width: 576px) {
+  .btn-row .btn { min-width: 90px; padding: 0.35rem 0.6rem; }
+}

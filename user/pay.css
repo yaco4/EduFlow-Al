@@ -1,0 +1,87 @@
+/* 只處理本頁內容；不覆寫 navbar */
+
+/* 如全站曾把 body 設為 flex，這裡關閉以免擠壓內容 */
+body{
+  margin: 0;
+  background: #f9f9f9;
+  color: #333;
+  font-family: "Noto Sans TC","Microsoft JhengHei",sans-serif;
+  display: block !important;
+}
+
+/* 主體：預留導覽列高度（若無 --jk-nav-h，預設 96px） */
+.pay-page{
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 24px 16px;
+  padding-top: calc(24px + var(--jk-nav-h, 96px));
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* 限定本頁容器，避免影響全站 .container */
+.pay-page .container{
+  background: #fff;
+  padding: 24px 32px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,.1);
+  max-width: 360px;
+  width: 100%;
+  text-align: center;
+}
+
+.pay-page h1{
+  font-weight: 600;
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+}
+
+.transfer-image{
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.1);
+  margin-bottom: 20px;
+}
+
+.account{
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-bottom: 20px;
+  background: #f0f0f0;
+  padding: 12px;
+  border-radius: 6px;
+  user-select: all; /* 便於複製 */
+}
+
+.btn-group{
+  display: flex;
+  gap: 12px;
+}
+
+button,
+a.btn{
+  flex: 1;
+  padding: 10px 0;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  color: #fff;
+  transition: background-color .3s ease;
+  text-align: center;
+}
+
+/* 下載 */
+button.download-btn{ background-color:#007bff; }
+button.download-btn:hover{ background-color:#0056b3; }
+
+/* 返回 */
+a.btn.back-btn{ background-color:#6c757d; }
+a.btn.back-btn:hover{ background-color:#4e555b; }
+
+/* 保險：若有其他樣式把 navbar 清單打回顯示圓點，這裡消掉（僅限導覽列範圍） */
+#mainNavbar .navbar-nav{ list-style:none; margin:0; padding:0; }

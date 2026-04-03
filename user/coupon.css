@@ -1,0 +1,310 @@
+/* 優惠券頁面樣式 */
+
+/* 頁面主體樣式 */
+body {
+    padding-top: 80px;
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 導覽列滾動效果 */
+.navbar-scrolled {
+    background-color: #ffffff !important;
+    transition: background-color 0.3s ease;
+}
+
+/* 麵包屑樣式 */
+.breadcrumb {
+    background-color: transparent;
+    padding: 10px 0;
+    margin-bottom: 20px;
+}
+
+.breadcrumb-item a {
+    color: #6c757d;
+    text-decoration: none;
+}
+
+.breadcrumb-item a:hover {
+    color: #0d6efd;
+}
+
+/* 優惠券頁面頭部樣式 */
+.coupon-section {
+    padding: 40px 0;
+}
+
+.coupon-header {
+    margin-bottom: 40px;
+}
+
+.coupon-icon {
+    font-size: 3rem;
+    color: #0d6efd;
+    margin-bottom: 15px;
+}
+
+.coupon-header h1 {
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.coupon-header p {
+    color: #6c757d;
+    font-size: 1.1rem;
+}
+
+/* 卡片效果 */
+.card-effect {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-effect:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* 優惠券標籤頁 */
+.nav-tabs .nav-link {
+    border: none;
+    color: #6c757d;
+    font-weight: 500;
+    padding: 12px 20px;
+    border-radius: 0;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.nav-tabs .nav-link:hover {
+    border-bottom: 3px solid #dee2e6;
+}
+
+.nav-tabs .nav-link.active {
+    background-color: transparent;
+    color: #0d6efd;
+    border-bottom: 3px solid #0d6efd;
+}
+
+/* 優惠券卡片樣式 */
+.coupon-card {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.coupon-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.coupon-container {
+    display: flex;
+    height: 160px;
+}
+
+.coupon-left {
+    position: relative;
+    width: 30%;
+    background-color: #0d6efd;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+}
+
+.coupon-discount {
+    text-align: center;
+}
+
+.discount-value {
+    font-size: 1.8rem;
+    font-weight: bold;
+    display: block;
+    line-height: 1;
+}
+
+.discount-label {
+    font-size: 0.9rem;
+}
+
+.coupon-divider {
+    position: relative;
+    width: 20px;
+    background-color: #f8f9fa;
+    overflow: hidden;
+}
+
+.divider-circles {
+    position: absolute;
+    width: 20px;
+    height: 100%;
+}
+
+.divider-circles::before, .divider-circles::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: #fff;
+    border-radius: 50%;
+    left: -10px;
+}
+
+.divider-circles::before {
+    top: -10px;
+}
+
+.divider-circles::after {
+    bottom: -10px;
+}
+
+.coupon-right {
+    flex-grow: 1;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.coupon-title {
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.coupon-description {
+    color: #6c757d;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    flex-grow: 1;
+}
+
+.coupon-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.coupon-expiry {
+    font-size: 0.85rem;
+    color: #6c757d;
+}
+
+/* 已使用/已過期優惠券樣式 */
+.coupon-card.used .coupon-left,
+.coupon-card.expired .coupon-left {
+    background-color: #adb5bd;
+}
+
+.coupon-stamp {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-30deg);
+    background-color: rgba(255, 255, 255, 0.3);
+    color: white;
+    font-weight: bold;
+    font-size: 1.2rem;
+    padding: 5px 15px;
+    border: 2px solid white;
+    border-radius: 5px;
+    text-align: center;
+    line-height: 1;
+}
+
+/* 優惠券詳情樣式 */
+.coupon-details {
+    margin-bottom: 30px;
+}
+
+.coupon-dates p {
+    margin-bottom: 5px;
+}
+
+.coupon-conditions ul {
+    padding-left: 20px;
+}
+
+.coupon-conditions li {
+    margin-bottom: 5px;
+}
+
+/* 優惠券過濾按鈕 */
+.my-coupons-filter {
+    margin-bottom: 20px;
+}
+
+.filter-btn {
+    padding: 8px 15px;
+    transition: all 0.3s ease;
+}
+
+/* 優惠券空狀態 */
+.text-center.py-5 {
+    padding: 50px 0;
+}
+
+.text-center.py-5 i {
+    opacity: 0.5;
+}
+
+/* 響應式調整 */
+@media (max-width: 767px) {
+    .coupon-container {
+        height: auto;
+    }
+    
+    .coupon-left {
+        width: 100px;
+    }
+    
+    .discount-value {
+        font-size: 1.5rem;
+    }
+    
+    .coupon-card {
+        margin-bottom: 15px;
+    }
+}
+
+/* 動畫效果 */
+.animate__animated {
+    animation-duration: 0.8s;
+}
+
+/* 頁腳樣式 */
+.footer {
+    margin-top: 50px;
+}
+
+.footer a {
+    text-decoration: none;
+}
+
+/* 按鈕動畫效果 */
+.btn {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* 優惠券QR碼樣式 */
+.coupon-qr {
+    padding: 10px;
+    background-color: white;
+    border-radius: 10px;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.coupon-qr img {
+    max-width: 100%;
+    height: auto;
+}

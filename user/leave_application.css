@@ -1,0 +1,503 @@
+/* Leave Application Specific Styles */
+
+/* Student Information Card */
+.student-info-card {
+    border-left: 4px solid var(--primary-color);
+}
+
+.student-avatar {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    line-height: 1;
+}
+
+/* Guide Card */
+.guide-card {
+    border-left: 4px solid var(--info-color);
+}
+
+.leave-guide {
+    list-style: none;
+    padding-left: 0;
+}
+
+.leave-guide li {
+    padding: 0.5rem 0;
+    display: flex;
+    align-items: flex-start;
+}
+
+.leave-guide li i {
+    margin-right: 0.5rem;
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+}
+
+/* Leave Application Form Card */
+.leave-application-card {
+    border-left: 4px solid var(--primary-color);
+}
+
+/* Tab System */
+.nav-tabs .nav-link {
+    color: #6e707e;
+    border: 0;
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    transition: all 0.2s ease-in-out;
+}
+
+.nav-tabs .nav-link.active {
+    color: var(--primary-color);
+    border-bottom: 3px solid var(--primary-color);
+    background-color: transparent;
+}
+
+.nav-tabs .nav-link:hover:not(.active) {
+    color: var(--primary-color);
+    border-bottom: 3px solid transparent;
+}
+
+.nav-tabs .nav-link i {
+    margin-right: 0.5rem;
+}
+
+/* Status Badges */
+.badge.bg-warning {
+    background-color: var(--warning-color) !important;
+}
+
+.badge.bg-success {
+    background-color: var(--success-color) !important;
+}
+
+.badge.bg-danger {
+    background-color: var(--danger-color) !important;
+}
+
+.badge.bg-info {
+    background-color: var(--info-color) !important;
+}
+
+/* Modal Loading Animation */
+.spinner-border {
+    width: 3rem;
+    height: 3rem;
+}
+
+/* Form Icons */
+.form-label i {
+    margin-right: 0.5rem;
+    color: var(--primary-color);
+}
+
+/* Table Styling for Leave Records */
+.table-hover tbody tr:hover {
+    background-color: rgba(78, 115, 223, 0.05);
+}
+
+/* Card with Tab Navigation */
+.card-header-tabs {
+    margin-right: 0;
+    margin-bottom: -1px;
+    margin-left: 0;
+    border-bottom: 0;
+}
+
+/* Info Icons in Cards */
+.card-title i {
+    margin-right: 0.5rem;
+}
+
+/* Leave Details Modal */
+#leaveDetailsModal .modal-content {
+    border-top: 4px solid var(--primary-color);
+}
+
+/* Detail View in Modal */
+.leave-detail-label {
+    font-weight: 700;
+    color: var(--dark-color);
+}
+
+.leave-detail-value {
+    color: #6e707e;
+}
+
+/* Leave Type Indicator */
+.leave-type-indicator {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 0.5rem;
+}
+
+.leave-type-sick {
+    background-color: #4e73df;
+}
+
+.leave-type-personal {
+    background-color: #1cc88a;
+}
+
+.leave-type-official {
+    background-color: #f6c23e;
+}
+
+.leave-type-family {
+    background-color: #e74a3b;
+}
+
+.leave-type-other {
+    background-color: #5a5c69;
+}
+
+/* Date Range Styling */
+.date-range {
+    display: inline-flex;
+    align-items: center;
+}
+
+.date-range i {
+    margin: 0 0.5rem;
+    color: #858796;
+}
+
+/* Document Preview */
+.document-preview {
+    border: 1px solid #e3e6f0;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    background-color: #f8f9fc;
+    margin-top: 0.5rem;
+}
+
+.document-preview i {
+    font-size: 2rem;
+    margin-right: 1rem;
+    color: #858796;
+}
+
+.document-icon-pdf {
+    color: #e74a3b !important;
+}
+
+.document-icon-image {
+    color: #36b9cc !important;
+}
+
+/* Form File Input Styling */
+.form-control[type="file"] {
+    padding: 0.47rem 1rem;
+}
+
+.form-control[type="file"]::file-selector-button {
+    background-color: #e9ecef;
+    color: #6e707e;
+    border: 0;
+    border-radius: 0.25rem;
+    padding: 0.375rem 0.75rem;
+    margin-right: 0.75rem;
+    transition: background-color 0.15s ease-in-out;
+}
+
+.form-control[type="file"]::file-selector-button:hover {
+    background-color: #dde0e3;
+}
+
+/* Form Validation Styling */
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: var(--danger-color);
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23e74a3b' viewBox='0 0 12 12'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23e74a3b' stroke='none'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right calc(0.375em + 0.1875rem) center;
+    background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
+}
+
+.form-control.is-valid,
+.form-select.is-valid {
+    border-color: var(--success-color);
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3e%3cpath fill='%231cc88a' d='M2.3 6.73L.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1z'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right calc(0.375em + 0.1875rem) center;
+    background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
+}
+
+/* Apply Button Styling */
+button[name="submit_leave"] {
+    transition: all 0.3s ease;
+}
+
+button[name="submit_leave"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c1c7d1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a8b0c0;
+}
+
+/* ==========================================================================
+   修正導航欄覆蓋問題的樣式
+   ========================================================================== */
+
+/* 確保導航欄有正確的z-index */
+#mainNavbar {
+    background-color: #fff !important;
+    z-index: 1050 !important; /* 提高z-index確保在最上層 */
+    box-shadow: 0 0.1rem 0.2rem rgba(0, 0, 0, 0.1) !important; /* 添加陰影增強視覺效果 */
+}
+
+/* 確保內容不被頂部導航欄覆蓋 */
+.content-wrapper {
+    padding-top: 7rem !important; /* 增加更多的上邊距，為固定導航欄留出足夠空間 */
+    min-height: calc(100vh - 14rem); /* 確保內容區域足夠高，留出頁尾空間 */
+}
+
+/* 調整section-header的間距 */
+.section-header {
+    margin-bottom: 2rem;
+    padding-top: 1rem; /* 額外增加一些上方間距 */
+}
+
+/* 美化頁面主標題 */
+.section-header h1 {
+    font-weight: 700;
+    color: var(--primary-color, #4e73df);
+    margin-bottom: 0.5rem;
+}
+
+/* 改善頁尾與內容區的間距 */
+.footer {
+    margin-top: 3rem; /* 增加頁尾上方間距 */
+    background-color: #f8f9fc;
+    border-top: 1px solid #e3e6f0;
+    padding-bottom: 2rem; /* 增加頁尾底部間距 */
+}
+
+/* 確保 body 有正確的 padding-top */
+body {
+    padding-top: 0; /* 重置body的padding-top */
+}
+
+/* 修正容器頂部間距 */
+.container {
+    position: relative;
+    z-index: 1; /* 確保內容在適當的層級 */
+}
+
+/* ==========================================================================
+   響應式設計調整
+   ========================================================================== */
+
+/* 響應式調整 - 平板設備 */
+@media (max-width: 991.98px) {
+    .content-wrapper {
+        padding-top: 6.5rem !important; /* 為中型螢幕調整上邊距 */
+    }
+    
+    #mainNavbar {
+        background-color: #fff !important;
+    }
+}
+
+/* 響應式調整 - 手機設備 */
+@media (max-width: 767.98px) {
+    .student-info-card, 
+    .guide-card,
+    .leave-application-card {
+        border-left: none;
+        border-top: 4px solid var(--primary-color);
+    }
+    
+    .guide-card {
+        border-top-color: var(--info-color);
+    }
+    
+    .nav-tabs .nav-link {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.85rem;
+    }
+    
+    .table td, .table th {
+        padding: 0.5rem;
+        font-size: 0.9rem; /* 調整表格文字大小 */
+    }
+    
+    .btn-sm {
+        padding: 0.2rem 0.4rem;
+        font-size: 0.8rem;
+    }
+    
+    .content-wrapper {
+        padding-top: 6rem !important; /* 為小螢幕調整上邊距 */
+    }
+    
+    .section-header h1 {
+        font-size: 1.8rem; /* 調整標題大小 */
+    }
+    
+    /* 調整卡片間距 */
+    .card {
+        margin-bottom: 1.5rem;
+    }
+    
+    /* 調整表格在小螢幕上的顯示 */
+    .table-responsive {
+        font-size: 0.85rem;
+    }
+}
+
+/* 超小螢幕調整 */
+@media (max-width: 575.98px) {
+    .content-wrapper {
+        padding-top: 5.5rem !important;
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+    
+    .section-header h1 {
+        font-size: 1.6rem;
+    }
+    
+    .section-header p {
+        font-size: 0.9rem;
+    }
+    
+    /* 調整按鈕大小 */
+    .btn {
+        font-size: 0.9rem;
+    }
+    
+    /* 調整卡片標題 */
+    .card-header h5 {
+        font-size: 1.1rem;
+    }
+}
+
+/* ==========================================================================
+   額外的視覺增強樣式
+   ========================================================================== */
+
+/* 平滑滾動效果 */
+html {
+    scroll-behavior: smooth;
+}
+
+/* 卡片懸停效果 */
+.card {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+}
+
+/* 按鈕點擊效果 */
+.btn {
+    transition: all 0.2s ease-in-out;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* 表格行懸停效果增強 */
+.table-hover tbody tr {
+    transition: background-color 0.2s ease-in-out;
+}
+
+/* Modal 動畫增強 */
+.modal.fade .modal-dialog {
+    transition: transform 0.3s ease-out;
+}
+
+/* 徽章樣式增強 */
+.badge {
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+/* 表單驗證樣式增強 */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-color, #4e73df);
+    box-shadow: 0 0 0 0.25rem rgba(78, 115, 223, 0.25);
+}
+
+/* Loading 動畫優化 */
+.spinner-border {
+    border-width: 0.25em;
+}
+
+/* 檔案上傳區域樣式增強 */
+.form-control[type="file"] {
+    border: 2px dashed #dee2e6;
+    transition: border-color 0.2s ease-in-out;
+}
+
+.form-control[type="file"]:hover {
+    border-color: var(--primary-color, #4e73df);
+}
+
+/* 導航標籤樣式增強 */
+.nav-tabs {
+    border-bottom: 2px solid #e3e6f0;
+}
+
+.nav-tabs .nav-link.active {
+    border-radius: 0.5rem 0.5rem 0 0;
+    background-color: rgba(78, 115, 223, 0.05);
+}
+
+/* 頁尾樣式增強 */
+.footer ul li {
+    margin-bottom: 0.5rem;
+}
+
+.footer ul li a {
+    color: #6e707e;
+    text-decoration: none;
+    transition: color 0.2s ease-in-out;
+}
+
+.footer ul li a:hover {
+    color: var(--primary-color, #4e73df);
+}
+
+/* 確保所有內容都有適當的間距 */
+.row > [class*="col-"] {
+    margin-bottom: 1rem;
+}
+
+@media (min-width: 768px) {
+    .row > [class*="col-"] {
+        margin-bottom: 0;
+    }
+}
+
+
+.badge {
+    padding: 0.5em 0.75em;
+    min-width: 5em; /* 確保最小寬度 */
+    display: inline-block;
+    text-align: center;
+}

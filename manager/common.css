@@ -1,0 +1,54 @@
+body{
+    background-color: #A4AC86!important;
+}
+/* 內容區塊 - 讓內容區塊有正確的寬度 */
+#content {
+    flex-grow: 1;
+    margin-left: 250px;
+    padding: 20px;
+    min-height: 100vh; /* 讓內容至少填滿畫面 */
+}
+table {
+    width: 100%;
+    background-color: white;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+/* 統一各功能頁面的標題樣式：靠左、統一顏色與字重 */
+/* 擴充 selector：覆蓋大部分頁面中的主標題、卡片標題、modal 標題與常見自訂 title 類別 */
+#content h1,
+#content h2,
+#content h3,
+#content h4,
+#content h5,
+.page-title,
+.section-title,
+.section-header,
+.title,
+.panel-title,
+.list-group-item-heading,
+.card-title,
+.modal-title {
+    text-align: left !important;
+    color: #000000 !important; /* 統一為黑色 */
+    font-weight: 600 !important;
+    margin-bottom: 0.5rem !important;
+}
+
+/* 強制讓 card 的 title 在任何父層 text-center 下仍靠左 */
+.card .card-title,
+.card.text-center .card-title,
+.modal .modal-title {
+    text-align: left !important;
+}
+
+/* 如果需要更細的例外，可在個別頁面加入 .keep-center 類別並排除：
+   #content .keep-center h2 { text-align: center !important; } */
+

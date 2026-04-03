@@ -1,0 +1,66 @@
+/* 讓頁面內容填滿整個視窗，避免 footer 蓋住內容 */
+html, body {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 主要內容區塊，確保它填充剩餘空間 */
+#content {
+    flex: 1;
+    padding-bottom: 50px; /* 避免內容太靠近 footer */
+}
+
+
+/* 頁尾（確保它不重疊 sidebar） */
+.footer {
+    width: calc(100% - 250px); /* 避開 sidebar */
+    margin-left: 250px; /* 確保 footer 與內容對齊 */
+    background-color: #607BA1; /* 藍色 footer */
+    color: white;
+    text-align: center;
+    padding: 1px 1px;
+    font-size:14px;
+    position: fixed;
+    bottom: 0;
+    z-index:999;
+    box-sizing: border-box;
+}
+
+
+/* 側邊欄美化 */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding-top: 20px;
+    background-color: #6A83A6; /* 深色背景 */
+}
+
+/* 調整選單樣式 */
+.sidebar .nav-link {
+    font-size: 18px;
+    padding: 12px;
+    display: block;
+    transition: 0.3s;
+    color: white;
+}
+
+/* 滑鼠懸停效果 */
+.sidebar .nav-link:hover {
+    background-color: #f4b78e;
+    border-radius: 5px;
+}
+
+/* 讓 Sidebar 的標題醒目 */
+.sidebar h2 {
+    margin-bottom: 15px;
+}
+
+/* 讓 Sidebar 內的分隔線美觀 */
+.sidebar hr {
+    margin-bottom: 15px;
+}

@@ -1,0 +1,94 @@
+body {
+    background-color: #f1f3f5;
+    font-family: "Segoe UI", "Noto Sans TC", sans-serif;
+    color: #212529;
+    margin: 0;
+    padding: 0;
+  }
+
+ #content {
+    padding: 40px 20px;
+  }
+
+h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #2f3e4d;
+    display: inline-block;
+    padding-bottom: 10px;
+  }
+
+.report-card-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.report-card {
+  background-color: #fff;
+  padding: 25px 30px;
+  border-radius: 20px;
+  width: 300px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.report-title {
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.report-content {
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.report-list {
+  text-align: left;
+  margin: 0;
+  padding-left: 1.2rem;
+  list-style-type: "🔹 ";
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.report-card .btn {
+  background-color: #247a57;
+  color: white;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.report-card .btn:hover {
+  background-color: #1c6445;
+  color: #fff;
+}
+
+@media (max-width: 576px) {
+    .info-card {
+      width: 90%;
+    }
+  }
+
+
+.info-card {
+    background-color: white;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    width: 280px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    
+    display: flex;              /* ✅ 啟用 flex 垂直排列 */
+    flex-direction: column;     /* ✅ 垂直排列元素 */
+    height: 100%;               /* ✅ 支援貼底 */
+  }

@@ -1,0 +1,265 @@
+/* 容器可滾動（必要時） */
+.timetable-wrapper {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(100,80,50,0.15);
+  margin: 20px auto;
+  max-width: 1000px;
+  overflow: auto; /* 讓表頭 sticky 有效 */
+}
+
+/* 表格固定版面配置，不因內容改變欄寬 */
+.timetable-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;         /* ★ 讓欄寬固定 */
+}
+
+/* 表頭固定在上方、不換行、不被內容撐高 */
+.timetable-table thead th {
+  position: sticky;            /* ★ 黏在頂部 */
+  top: 0;
+  z-index: 1;
+  background-color: #a28f85;
+  color: #fff;
+  padding: 10px;
+  font-weight: bold;
+  font-size: 16px;
+  height: 48px;                /* ★ 固定高度 */
+  white-space: nowrap;         /* ★ 不換行 */
+}
+
+/* 課表標題 */
+.timetable-wrapper h2 {
+    text-align: center;
+    color: #5e473a;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+/* 表身 */
+.timetable-table td {
+  border: 1px solid #ccc;
+  text-align: center;
+  padding: 12px;
+  font-size: 15px;
+  background-color: #fdfaf7;
+  color: #333;
+  transition: background-color 0.2s ease;
+  vertical-align: middle;
+  overflow: hidden;            /* 避免內容撐開布局 */
+  text-overflow: ellipsis;
+}
+
+/* 可點擊課程 */
+.timetable-table td a.course-link {
+  display: inline-block;
+  padding: 6px 12px;
+  background-color: #96a5d3;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: background-color 0.2s, transform 0.2s;
+  max-width: 100%;
+  white-space: normal;         /* 內容可換行，不影響欄寬 */
+}
+
+
+.timetable-table td a.course-link:hover {
+  background-color: #5e4a8e;
+  transform: scale(1.05);
+}
+
+/* 審核中/退費中文字不要撐寬 */
+.course-link div,
+.pending div {
+  line-height: 1.4;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.course-link div:first-child {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* Modal 樣式（延續主配色） */
+.modal-content {
+    background-color: #ede5df;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.modal-header {
+    background-color: #a28f85;
+    color: white;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+.modal-footer {
+    background-color: #f6f1ed;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+.modal-body p {
+    color: #444;
+    font-weight: 500;
+}
+
+/* Modal 按鈕 */
+.modal .btn {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    margin-right: 8px;
+}
+
+.modal .btn-primary {
+    background-color: #7864a8;
+    color: white;
+}
+
+.modal .btn-primary:hover {
+    background-color: #5a478d;
+}
+
+.modal .btn-danger {
+    background-color: #d94e4e;
+    color: white;
+}
+
+.modal .btn-danger:hover {
+    background-color: #bb3c3c;
+}
+
+.modal .btn-success {
+    background-color: #4d9888;
+    color: white;
+}
+
+.modal .btn-success:hover {
+    background-color: #3b7e70;
+}
+
+.pending {
+    display: inline-block;
+    color: #999;
+    font-style: italic;
+}
+/* my_courses.html - 導覽列字體黑色，hover 時變白 */
+.courses-page .navbar .nav-link,
+.courses-page .navbar .navbar-brand,
+.courses-page .navbar .btn,
+.courses-page #menuDropdown i {
+  color: rgb(255, 255, 255) !important;
+}
+
+/* 固定表頭、固定欄寬已在你檔案中，以下是修正顯示與置中 */
+
+/* 表頭與所有儲存格一律置中 */
+.timetable-table thead th,
+.timetable-table td {
+  text-align: center;
+}
+
+/* 時間欄置中（再保險一次） */
+.timetable-table td.time-cell,
+.timetable-table thead th:first-child {
+  text-align: center;
+}
+
+/* 讓儲存格可自動長高顯示全部內容，不截斷 */
+.timetable-table td {
+  vertical-align: middle;
+  overflow: visible;       /* ← 重要：不要裁切內容 */
+  text-overflow: initial;  /* ← 關掉省略號 */
+  padding: 12px 10px;
+}
+
+/* 課程卡片：改為可換行顯示完整內容，置中，不撐寬欄位 */
+.timetable-table td .course-cell {          /* a.course-link 或 span.pending 兩者都會套到 */
+  display: block;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  white-space: normal;       /* ← 允許換行 */
+  word-break: break-word;    /* ← 長字也會斷行 */
+  line-height: 1.35;
+}
+
+/* a 版本（可點擊）維持樣式 */
+.timetable-table td a.course-link {
+  display: block;
+  padding: 6px 12px;
+  background-color: #96a5d3;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background-color .2s, transform .2s;
+}
+
+/* 顯示完整內容：移除原先的 nowrap + 省略號限制 */
+.course-link div,
+.pending div {
+  white-space: normal;       /* ← 允許換行 */
+  overflow: visible;         /* ← 不裁切 */
+  text-overflow: clip;       /* ← 不顯示 … */
+}
+
+/* 課程標題稍微加粗 */
+.course-link div:first-child {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* 表頭固定（你已設定，這裡補上置中高度與不換行） */
+.timetable-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 48px;
+  white-space: nowrap;
+}
+
+/* 如果同一格有多筆課程，讓它們有間距 */
+.timetable-table td .course-cell + .course-cell {
+  margin-top: 6px;
+}
+
+/* 退費/審核中文字樣保持原本灰色風格 */
+.pending {
+  color: #777;
+  font-style: italic;
+}
+
+/* 🌟 體驗課程樣式 */
+.trial {
+  color: #e67e22;
+  font-weight: bold;
+  background: linear-gradient(45deg, #f39c12, #e67e22);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 作為後備樣式，如果不支援 background-clip */
+.no-webkitclip .trial {
+  color: #e67e22;
+  font-weight: bold;
+}
+
+/* 授課紀錄：依收件對象換底色 */
+.bg-all {
+  background: #ffffff;            /* 全體：原白底 */
+}
+
+.bg-specific {
+  background: #fff9e6;            /* 指定對象：淺黃色 */
+  border-left: 4px solid #f0c36d; /* 旁邊加一條色帶更好辨識（可移除） */
+}

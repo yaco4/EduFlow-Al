@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>轉帳紀錄</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+</head>
+
+<body>
+    <div class="container mt-4">
+        <h2>轉帳紀錄</h2>
+        <table class="table table-bordered" id="transferTable">
+            <thead>
+                <tr>
+                    <th>編號</th>
+                    <th>傳送時間</th>
+                    <th>用戶ID</th>
+                    <th>用戶名稱</th>
+                    <th>轉出金額</th>
+                    <th>交易日期</th>
+                    <th>備註姓名核對</th>
+           
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <script>
+        const sheetID = "1l1z2SjSnskJXuVajnDhv88tYJ_-gByecKOvAvzSS2DU";
+        const sheetName = "轉帳";
+        const displayedIDs = new Set(); // 用來存已顯示的編號
+
+        async function fetchTransferRecords() {
+            try {
+                let response = await fetch("https://script.google.com/macros/s/AKfycbxacliEd5Wf_mf1BIRJ1H4waprDDcfxxgTNPvoy3gwjVlH_TRB4nomF70aDrtReUcBY/exec");
+                let data = await response.json();
+
+                console.log(data); // 確認資料格式
+
+                if (!Array.isArray(data) || data.length < 2) {
+                    console.error("資料格式不正確");
+                    return;
+                }
+
+                const transferTable = $("#transferTable tbody");
+                data.slice(1).forEach(row => { // 從索引 1 開始，跳過標題行
+                    const record = {
+                        id: row[0],         // 編號 (A欄)
+                        time: row[1],       // 傳送時間 (B欄)
+                        userId: row[2],     // 用戶 ID (C欄)
+                        userName: row[3],   // 用戶名稱 (D欄)
+                        amount: row[4],     // 轉出金額 (E欄)
+                        date: formatDate(row[5]), // 交易日期 (F欄)
+                        note: row[6]       // 備註姓名核對 (G欄)
+                    };
+
+                    // 只顯示「備註姓名核對」不是「已處理」且未顯示過的資料
+                    if (record.note !== "已處理" && !displayedIDs.has(record.id)) {
+                        transferTable.append(`
+                            <tr data-id="${record.id}"> <td>${record.id}</td>
+                                <td>${record.time}</td>
+                                <td>${record.userId}</td>
+                                <td>${record.userName}</td>
+                                <td>${record.amount}</td>
+                                <td>${record.date}</td>
+                                <td>${record.note}</td>
+                            
+                            </tr>
+                        `);
+                        displayedIDs.add(record.id); // 記錄已顯示的 ID
+                    }
+                });
+
+            } catch (error) {
+                console.error("讀取錯誤:", error);
+            }
+        }
+
+        // 將 ISO 日期格式轉為 "YYYY/MM/DD"
+        function formatDate(isoDate) {
+            if (!isoDate) return "";
+            let dateObj = new Date(isoDate);
+            return dateObj.toLocaleDateString("zh-TW");
+        }
+
+        // 初次載入 & 每 30 秒更新
+        fetchTransferRecords();
+        setInterval(fetchTransferRecords, 30000);
+
+    </script>
+</body>
+
+</html>

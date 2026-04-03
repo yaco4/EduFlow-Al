@@ -1,0 +1,143 @@
+/* 全局設定 */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 20px;
+    font-size: 14px;
+    display: flex;
+    justify-content: center;
+}
+
+/* 包住所有內容的容器，讓版面置中且變窄 */
+.container {
+    width: 90%;
+    max-width: 900px;
+}
+
+/* 課程表格 */
+#course-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+#course-table th, #course-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #eaeaea;
+}
+
+#course-table th {
+    background: #007BFF;
+    color: white;
+    font-size: 15px;
+}
+
+#course-table tr:nth-child(even) {
+    background: #fafafa;
+}
+
+/* 表單輸入區 */
+input, select, textarea {
+    width: 100%;
+    padding: 8px 10px;
+    margin: 5px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+/* 原有的按鈕樣式保持即可 */
+.button {
+    background: #28a745;
+    color: white;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.2s ease;
+}
+
+/* 包住按鈕的容器：讓按鈕靠右、與表格保持間距 */
+.edit-button-container {
+    display: flex;
+    justify-content: flex-end;  /* 讓按鈕靠右 */
+    margin-top: 20px;           /* 與表格間距 */
+}
+
+
+.button:hover {
+    background: #218838;
+}
+
+/* Modal（彈出視窗）樣式 */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+    background: white;
+    margin: 5% auto;
+    padding: 20px;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 關閉按鈕 */
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: #000;
+}
+
+/* 星期 checkbox 區塊 */
+.course-days {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.course-days label {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    background: #f1f3f5;
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+.day-checkbox {
+    transform: scale(1.2);
+    margin-right: 6px;
+}
+
+/* 讓編輯課程標題與表格有一些間距 */
+.edit-title {
+    margin-bottom: 20px;  /* 標題與表格之間的空隙 */
+    font-size: 25px;
+    color: #333;
+}
+

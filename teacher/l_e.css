@@ -1,0 +1,38 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+    overflow-x: hidden;
+  }
+    
+  h2 {
+    color: #343a40;
+  }
+  
+  .form-section {
+    display: none;
+    border-radius: 10px;
+  }
+  
+ 
+  
+  #locationBtn:checked + .btn {
+    background-color: #0d6efd;
+  }
+  
+  #equipmentBtn:checked + .btn {
+    background-color: #198754;
+  }
+  
+  label {
+    font-weight: 500;
+  }
+  
+  /* 表單卡片樣式一致 */
+  .form-section {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.05);
+  }
+ 

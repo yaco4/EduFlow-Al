@@ -1,0 +1,192 @@
+/* ===== 版面佈局（本頁必要設定） ===== */
+body {
+  display: flex !important;
+  min-height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+}
+
+/* 側邊欄固定寬度 */
+#sidebar {
+  width: 250px !important;
+  min-height: 100vh !important;
+  position: fixed !important;
+  left: 0 !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+  background-color: #6A83A6 !important;
+}
+
+/* 主內容區 */
+#content {
+  margin-left: 250px !important;
+  width: calc(100% - 250px) !important;
+  padding: 20px !important;
+  overflow-x: auto !important;
+  box-sizing: border-box !important;
+}
+
+/* ===== 表格 ===== */
+.table-container {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  max-height: 500px;
+  overflow-y: auto;
+}
+.table-container thead {
+  position: sticky;
+  top: 0;
+  background-color: white;
+  z-index: 10;
+}
+table {
+  width: 100% !important;
+  min-width: 600px !important;
+  background-color: #fff;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+th, td { padding: 12px; text-align: center; border: 1px solid #ddd; }
+th { background-color: #007bff; color: #fff; }
+
+/* ===== 搜尋與一般按鈕 ===== */
+#student-name {
+  margin: 10px 0;
+  padding: 8px;
+  width: 250px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+#add-student-btn {
+  margin-top: 10px;
+  padding: 8px 15px;
+  border: none;
+  background-color: #28a745;
+  color: #fff;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+#add-student-btn:hover { background-color: #218838; }
+
+/* ===== 課程按鈕（兩段：名稱 / 時間） ===== */
+.course-filter-btn,
+.student-class-btn { /* 共用既有配色 */
+  margin: 5px;
+  padding: 10px 14px;
+  border: none;
+  background-color: #9286ad;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  display: inline-flex;           /* 讓內文可分上下行 */
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  line-height: 1.2;
+  white-space: normal;            /* 允許自動換行 */
+  max-width: 280px;               /* 避免過長 */
+}
+.course-filter-btn:hover,
+.student-class-btn:hover { background-color:#b0abcf; }
+.course-filter-btn.active,
+.student-class-btn.active {
+  background-color: #63677d;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 0 0 2px rgba(78,92,111,.15) inset;
+}
+.course-filter-btn .course-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.course-filter-btn .course-time {
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+/* 其他保留樣式（如有其它頁會用到） */
+.btn-group { margin-bottom: 10px; }
+.month-btn {
+  display: inline-block; padding: 8px 16px; border-radius: 6px;
+  background-color: #0d6efd; color: #ffffff; text-decoration: none;
+  transition: all 0.3s ease;
+}
+.month-btn:hover { background-color: #7dacf1; color: #ffffff; }
+.month-btn.active {
+  background-color: #4e5c6f; color: #fff; font-weight: bold; border-color: #4e5c6f;
+}
+.class-btn { background-color: #0d6efd; color: #ffffff; text-decoration: none; transition: all 0.3s ease; }
+.class-btn:hover { background-color: #7dacf1; color: #ffffff; }
+.class-btn.active { background-color: #4e5c6f; color: #fff; font-weight: bold; border-color: #4e5c6f; }
+
+.d-flex.align-items-center { margin-bottom: 10px; }
+.ms-3 { margin-left: 20px; }
+
+/* === 📚 柔和紫灰風格（含課程資訊排版）=== */
+
+.course-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 180px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 10px;
+  background-color: #9286ad;
+  color: #fff;
+  transition: all 0.25s ease-in-out;
+  text-align: center;
+  box-shadow: 0 0 0 transparent;
+}
+
+.course-btn .course-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.course-btn .course-time {
+  font-size: 13px;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+.course-btn:hover {
+  background-color: #b0abcf;
+  transform: translateY(-2px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+.course-btn.active,
+.course-btn.btn-primary {
+  background-color: #63677d !important;
+  box-shadow: 0 4px 8px rgba(99, 103, 125, 0.4);
+}
+
+/* 統一月份樣式 */
+.month-btn {
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  background-color: #9286ad;
+  color: #fff;
+  transition: all 0.25s ease-in-out;
+  padding: 8px 16px;
+}
+
+.month-btn:hover {
+  background-color: #b0abcf;
+}
+
+.month-btn.active,
+.month-btn.btn-primary {
+  background-color: #63677d !important;
+  color: #fff !important;
+  box-shadow: 0 3px 8px rgba(99, 103, 125, 0.4);
+}
+

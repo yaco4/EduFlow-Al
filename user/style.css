@@ -1,0 +1,1083 @@
+/* 基本樣式 - 設置線性漸層背景 */
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto; /* ✅ 確保內容高度超出時可滾動 */
+    font-family: Arial, sans-serif;
+    
+    /* 背景漸層效果 */
+    background: linear-gradient(to right, #D6CCC2, #A28F85);    
+    /* 確保背景覆蓋整個畫面 */
+    background-attachment: fixed;
+    background-size: cover;
+    
+}
+
+.content-wrapper {
+  padding-top: 80px;
+}
+
+
+h3 {
+    font-size: 2rem;
+    color: #fefefe;
+    text-align: center;
+}
+.navbar .navbar-brand {
+    color: #ffffff;
+}
+
+/* 導覽列透明與背景樣式 */
+.navbar-transparent {
+    background-color: transparent !important;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.navbar-colored {
+    background-color: rgba(214, 204, 194, 1.0) !important;
+    
+    transition: background-color 0.3s ease-in-out;
+}
+
+/* 導覽列文字樣式 */
+.navbar .nav-link {
+    color: #ffffff!important;
+}
+
+.navbar .nav-link:hover {
+    color: #b08181!important; /* 滑鼠懸停時文字顏色 */
+}
+.navbar .btn {
+  
+    transform: scale(1.05); /* 放大效果 */
+}
+
+.navbar .btn:hover {
+    background-color: #7b5d89!important;
+    /* 調整按鈕 hover 顏色 */
+    transform: scale(1.05); /* 放大效果 */
+}
+
+
+.hero .container {
+    position: relative;
+    z-index: 2; /* 確保按鈕和文字位於最上層 */
+}
+
+.hero .btn-primary {
+    background-color: #7864a8;
+    /* 按鈕背景色 */
+    color: #fff;
+    /* 按鈕文字顏色 */
+    border: none;
+}
+
+.hero .btn-primary:hover {
+    background-color: #0e0e0e;
+    /* 調整按鈕 hover 顏色 */
+    transform: scale(1.05);
+    /* 放大一點點效果 */
+}
+
+/* 修改 Hero 區域背景色與文字顏色 */
+.hero {
+    height: 100vh;
+    background: url('images/hero-image.jpg') no-repeat center center/cover;
+    position: relative;
+}
+
+/* 半透明覆蓋層 */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(46, 46, 46, 0.4);
+    /* 半透明黑色覆蓋層 */
+    z-index: 1;
+}
+
+.hero h1 {
+    color: #ffffff;
+    /* 標題文字顏色 */
+}
+
+.hero p {
+    color: #fbfbfb;
+    /* 段落文字顏色 */
+}
+
+/* QR 兩顆按鈕：實心、無邊框、鎖定顏色與狀態 */
+#qrToggleBtnSignin,
+#qrToggleBtnSignin:hover,
+#qrToggleBtnSignin:focus,
+#qrToggleBtnSignin:active,
+#qrToggleBtnSignin:focus-visible {
+  background-color: var(--bs-success) !important;
+  color: #fff !important;
+  border: none !important;
+  box-shadow: none !important;  /* 移除 focus 陰影 */
+  outline: none !important;
+}
+
+#qrToggleBtnSignout,
+#qrToggleBtnSignout:hover,
+#qrToggleBtnSignout:focus,
+#qrToggleBtnSignout:active,
+#qrToggleBtnSignout:focus-visible {
+  background-color: var(--bs-danger) !important;
+  color: #fff !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* 特色區標題 */
+.section-title {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #333;
+}
+
+/* 特色區描述 */
+.section-description {
+    font-size: 1.2rem;
+    color: #666;
+}
+
+
+/* 讓圖片變小並加入圓角 */
+.about-image {
+    width: 90%; /* 調整圖片大小 */
+    max-width: 500px; /* 限制最大寬度 */
+    border-radius: 15px; /* 設定圓角 */
+    display: block;
+    margin: auto;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.1); /* 可選，增加陰影 */
+}
+
+.card-img-top {
+    width: 100%;
+    /* 設定寬度占滿父元素 */
+    height: 200px;
+    /* 固定高度 */
+    object-fit: cover;
+    /* 保持圖片比例，裁切多餘部分 */
+}
+
+.card .btn {
+    background-color: #7864a8;
+    /* 按鈕背景色 */
+    color: #fff;
+    /* 按鈕文字顏色 */
+    border: none;
+}
+
+.card .btn:hover {
+    background-color: #0e0e0e;
+    /* 調整按鈕 hover 顏色 */
+    transform: scale(1.05);
+    /* 放大一點點效果 */
+}
+.contact {
+    color: #ffffff;
+    /* 新的文字顏色 */
+    text-align: center;
+    padding: 50px 0;
+}
+
+.help-section {
+    background-color: #D6CCC2; /* 背景色 */
+    color: #333333; /* 字體顏色 */
+}
+
+.help-section h2 {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.help-section p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #555;
+}
+
+.help-section a.btn-success {
+    background-color: #809ed5; /* 按鈕顏色 */
+    color: #fff;
+    padding: 10px 20px;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.help-section a.btn-success:hover {
+    background-color: #214a88; /* 按鈕懸停顏色 */
+    color: #fff;
+}
+
+/* 課程介紹區塊 */
+
+/* 標題下方的橫線 */
+.custom-hr {
+    width: 50px;
+    border: 2px solid #151313;
+}
+
+/* 自訂按鈕 */
+.btn-custom {
+    background-color: #9da29d;
+        color: rgb(0, 0, 0);
+
+    padding: 10px 20px;
+    font-size: 18px;
+    border-radius: 25px;
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.3s ease-in-out;
+}
+
+.btn-custom:hover {
+    background-color: #254175;
+    color: white;
+    transform: scale(1.05);
+}
+
+/* About 區塊兩顆按鈕橫向對齊 */
+.help-section .btn-row{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+
+/* LINE 綠：同造型只換色 */
+.btn-custom--green{
+  background-color:#06c755;
+  color:#fff;
+}
+.btn-custom--green:hover{
+  background-color:#059a49;
+  color:#fff;
+}
+
+
+
+
+
+
+
+/* 圖片組排版 */
+.image-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2x2 排列 */
+    grid-gap: 10px; /* 圖片間距 */
+    max-width: 500px;
+    margin: auto;
+}
+
+/* 圖片外層容器 */
+.image-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+/* 圖片樣式 */
+.image-container img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+}
+
+/* 滑鼠懸停時圖片放大並降低不透明度 */
+.image-container:hover img {
+    transform: scale(1.1);
+    opacity: 0.6; /* 降低圖片不透明度 */
+}
+
+/* 文字覆蓋層 */
+.overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 20px;
+    font-weight: bold;
+    color: rgb(0, 0, 0);
+    
+    padding: 10px 20px;
+    border-radius: 8px;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+/* 滑鼠懸停時顯示文字 */
+.image-container:hover .overlay {
+    opacity: 1;
+}
+
+/* 左側聯絡資訊 */
+.contact-info {
+    
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 50px;
+    height: 100vh;
+}
+
+.contact-info h2 {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.contact-info p {
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.contact-info a {
+    color: #010101;
+    text-decoration: none;
+}
+
+.contact-info a:hover {
+    text-decoration: underline;
+}
+
+/* 右側圖片 */
+.contact-image {
+    background: url('images/contact.jpg') center/cover no-repeat;
+    height: 100vh;
+}
+
+/* 社群媒體按鈕 */
+.social-icons {
+    margin-top: 20px;
+}
+
+.social-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 50px;
+    height: 50px;
+    margin-right: 10px;
+    border-radius: 50%;
+    background: #fcf5da;
+    color: rgb(5, 5, 5);
+    font-size: 20px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.social-btn:hover {
+    background: #eef0f0;
+    transform: scale(1.1);
+}
+
+
+/* 只對老師介紹頁啟用 flex 排版，避免影響全站 */
+.teacher-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+/* 讓內容區塊撐開剩餘高度 */
+.teacher-page .wrapper {
+  flex: 1;
+}
+
+.footer {
+  background-color: #1B263B;
+  color: #dcdcdc;
+  text-align: center;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+/* 只有非首頁才固定 */
+body:not(.home-page) .footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+}
+
+/* 增加底部空間避免 footer 遮住內容 */
+body:not(.home-page) {
+  padding-bottom: 60px;
+}
+
+ /* 回到頂端按鈕 */
+.back-to-top {
+    display: none;
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background-color: #c3e4f2;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 20px;
+    text-align: center;
+    line-height: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 9999;
+    transition: opacity 0.3s;
+}
+
+.back-to-top.show {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 1;
+}
+
+.back-to-top.hide {
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+/* ===== Modal 整體外觀 ===== */
+.custom-modal-content {
+    border-radius: 12px;         /* 圓角 */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2); /* 陰影 */
+    background-color: #a6b8de!important;
+  }
+  
+  /* ===== Modal Header ===== */
+  .custom-modal-header {
+    background-color: #a6b8de;   /* 頂部淡灰 */
+    border-bottom: none;         /* 移除預設底線 */
+    border-top-left-radius: 12px; 
+    border-top-right-radius: 12px;
+  }
+  .custom-modal-header .modal-title {
+    font-weight: 600;            /* 粗體 */
+    color: #333;                 /* 字色 */
+  }
+  .custom-modal-header .btn-close {
+    outline: none;
+    box-shadow: none;
+    opacity: 0.7;
+  }
+  .custom-modal-header .btn-close:hover {
+    opacity: 1;
+  }
+  
+  /* ===== Modal Body ===== */
+  .custom-modal-body p {
+    color: #666; 
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+  }
+  .custom-modal-body label {
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+  }
+  .custom-modal-body .form-control {
+    border-radius: 6px;
+  }
+  
+  /* ===== Modal Footer ===== */
+  .custom-modal-footer {
+    background-color: #a6b8de;
+    border-top: none;
+    border-bottom-left-radius: 12px; 
+    border-bottom-right-radius: 12px;
+    padding: 15px !important;    /* 讓 footer 空間稍大 */
+  }
+  .custom-modal-footer a {
+    margin-left: 5px;
+  }
+  
+ 
+  /* 讓橘色按鈕具備一致風格，並在 hover 時改變背景色 */
+.custom-btn-orange {
+    background-color: #4d98e8;     /* 主色，可自行修改 */
+    color: #fff;                   /* 按鈕字體顏色 */
+    border: 1px solid hsl(229, 90%, 46%);     /* 與背景同色邊框 */
+    border-radius: 6px;            /* 圓角 */
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  
+  /* 滑鼠移到按鈕時 */
+  .custom-btn-orange:hover {
+    background-color: #ad84ec;     /* 稍深的橘色 */
+    border-color: #572a74;
+  }
+  
+
+  
+  /* coach頁面 */
+  .c1 {
+    text-align: center;
+    padding: 60px 20px;
+   
+  }
+  .c1 h1 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #000000;
+  }
+  .c1 p {
+    font-size: 1rem;
+    max-width: 600px;
+    margin: 0 auto 30px;
+    color: #000000;
+  }
+  
+  /* 三欄功能區塊 */
+  .coach {
+    display: flex;
+    gap: 20px;
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .coach-card {
+    flex: 1;
+    background-color: #f3edd1;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+  }
+  .coach-card img {
+    width: 100px;
+    margin-bottom: 30px;
+  }
+  .coach-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+  }
+  .coach-card p {
+    font-size: 0.95rem;
+    color: #000000;
+  }
+ /* 父容器：讓內容置中 */
+.coachtitle {
+    text-align: center;    /* 將內部內容(文字)置中顯示 */
+    margin: 2rem 0;       /* 與上下區塊的間距，視需要調整 */
+  }
+  
+  /* h3：改為 inline-block 使背景寬度自動縮放與文字相同 */
+  .coachtitle h3 {
+    display: inline-block;          /* 關鍵：讓 h3 只佔本身文字的寬度 */
+    background-color: #455f55;      /* 背景色 */
+    padding: 0.5rem 1rem;          /* 內距，視覺上保留空間 */
+    border-radius: 8px;            /* 圓角 */
+    margin: 0;                     /* 移除 h3 預設的外距 */
+    font-size: 1.5rem;             /* 文字大小 */
+    font-weight: bold;             /* 粗體 */
+    color: #fdfdfd;                   /* 文字顏色 */
+    
+    
+  }
+  
+  .c1-right {
+    display: flex;            /* 開啟彈性排版 */
+    justify-content: center;  /* 讓內部按鈕水平置中 */
+    align-items: center;      /* 若按鈕高度不同時，可垂直置中 */
+    gap: 1rem;                /* 按鈕之間的間距 (現代瀏覽器) */
+    margin: 1rem 0;
+  }
+  
+  .c1-right .btn {
+    padding: 0.5rem 0.75rem;
+    text-decoration: none;
+    color: #fff;
+    background-color: #455f55;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    /* 如果用 flex，可以改成 display: inline-block; 或 block; 都沒差 */
+  }
+  
+  .c1-right .btn:hover {
+    background-color: #f7be88;
+  }
+  
+  /* About 區域 */
+.about-section {
+    display: flex;
+    justify-content: center;
+    padding: 80px 20px;
+}
+
+.about-container {
+    max-width: 1200px;
+    display: flex;
+    align-items: center;
+    gap: 50px; /* 左右留白 */
+}
+
+/* 左側標題區 */
+.about-left {
+    flex: 1;
+}
+
+.about-left h3 {
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: #b07c5c; /* 淺棕色 */
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.about-left h1 {
+    font-size: 48px;
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+/* 水平線裝飾 */
+.underline {
+    width: 50px;
+    height: 2px;
+    background-color: #b07c5c;
+    border: none;
+    margin-top: 10px;
+}
+
+/* 右側內文 */
+.about-right {
+    flex: 1;
+}
+
+.about-right p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.about-right p strong {
+    font-weight: bold;
+    color: #222;
+}
+
+/* Testimonial 區塊 */
+.testimonial {
+    position: relative;
+    background: url('images/h_a.jpg') no-repeat center center/cover;
+    height: 60vh; /* 滿版 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+
+
+/* 內文區塊 */
+.testimonial-content {
+    position: relative;
+    max-width: 800px;
+    z-index: 1;
+}
+
+/* 引述文字 */
+blockquote {
+    font-size: 32px;
+    font-weight: bold;
+    line-height: 1.5;
+    position: relative;
+}
+
+/* 引號 */
+.quote-mark {
+    font-size: 60px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+/* 作者名稱 */
+.author {
+    font-size: 18px;
+    margin-top: 15px;
+    font-style: italic;
+}
+/* 左圖右文區塊 */
+.image-text-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+/* 左側圖片 */
+.image-container {
+    flex: 1;
+}
+
+.image-container img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+/* 右側文字 */
+.text-container {
+    flex: 1;
+}
+
+.text-container h2 {
+    font-size: 32px;
+    color: #333;
+}
+
+.text-container p {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+/*class頁面*/
+/* 調整區塊間距 */
+.container {
+    max-width: 1200px;
+}
+
+/* 讓輪播圖片保持一致高度 */
+.carousel img {
+    height: 400px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+/* Accordion 樣式調整 */
+.accordion-button {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.accordion-body {
+    font-size: 16px;
+    color: #555;
+}
+
+/* 增加圓角效果 */
+.accordion-item {
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+/* 修改折疊按鈕的樣式 */
+.accordion-button:not(.collapsed) {
+    background-color: #b6adad;
+    color: white;
+}
+/* 課程內容區塊 */
+.course-content {
+    max-width: 800px;
+    margin: 50px auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 標題樣式 */
+.course-content h2 {
+    font-size: 24px;
+    color: #222;
+    margin-bottom: 10px;
+}
+
+/* 強調的標記文字 */
+.highlight {
+    font-size: 20px;
+    font-weight: bold;
+    color: #f39c12; /* 橙黃色 */
+    margin: 10px 0;
+}
+
+
+/* 圖片區塊 */
+.course-image {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.course-image h3 {
+    font-size: 18px;
+    color: #444;
+    margin-bottom: 5px;
+}
+
+.course-image .sub-text {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.course-image img {
+    width: 100%;
+    max-width: 600px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 課程更新資訊 */
+.course-update {
+    background: #f9f9f9;
+    padding: 10px;
+    margin-top: 20px;
+    text-align: center;
+    border-radius: 5px;
+}
+
+.course-update p {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* 更新連結 */
+.update-link {
+    display: inline-block;
+    margin-top: 5px;
+    font-size: 14px;
+    color: #007bff;
+    text-decoration: none;
+}
+
+.update-link:hover {
+    text-decoration: underline;
+}
+
+
+.logout-btn {
+    background-color: #d9534f;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+  }
+  
+  .logout-btn:hover {
+    background-color: #c9302c;
+    color: white;
+    text-decoration: none;
+  }
+  
+.custom-text{
+    color: #fff;
+}
+
+#questionnaireModal .modal-body {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.modal-backdrop {
+  display: none !important;
+}
+
+
+/*index.php 登入前課表*/
+  #courseSchedule {
+    margin-top: 20px;
+    border: 2px solid #ccc;
+    border-radius: 12px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    overflow-x: auto;
+  }
+  
+  /* 美化表格樣式 */
+  #courseSchedule table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  #courseSchedule th, #courseSchedule td {
+    border: 1px solid #dee2e6;
+    padding: 10px;
+    text-align: center;
+  }
+  
+  #courseSchedule th {
+    background-color: #A28F85;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+  
+  #courseSchedule td {
+    background-color: #fff;
+    font-size: 15px;
+  }
+  
+  #courseSchedule tr:nth-child(even) td {
+    background-color: #f1f3f5;
+  }
+  
+.schedule-table th,
+.schedule-table td {
+    vertical-align: middle;
+    min-width: 100px;
+    text-align: center;
+  }
+      
+
+.card {
+        margin-bottom: 20px;
+      }
+
+
+
+.coupon-card {
+  background-color: white;
+  border: 1px solid #dee2e6;
+  border-radius: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s;
+}
+.coupon-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+.coupon-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+.coupon-description {
+  white-space: pre-line;
+  margin-bottom: 0.5rem;
+}
+.coupon-meta {
+  font-size: 0.9rem;
+  color: #6c757d;
+}
+.badge-code {
+  font-family: monospace;
+  font-size: 0.9rem;
+}
+
+/* ---- Safe area，避免被 fixed header/footer 與聊天泡泡遮擋 ---- */
+:root{
+  --nav-h: 64px;      /* 預設：沒抓到高度時的後備值 */
+  --footer-h: 0px;
+}
+
+/* 老師頁 */
+body.teacher-page{
+  padding-top: var(--nav-h);                         /* 騰出導覽列高度 */
+  padding-bottom: calc(var(--footer-h) + 96px);      /* 騰出頁尾 + 聊天泡泡空間 */
+}
+
+/* 滾動到錨點時，不會被 header 壓住 */
+section{ scroll-margin-top: calc(var(--nav-h) + 16px); }
+
+/* 版面微調（可選） */
+.wrapper{ max-width: 1200px; margin: 0 auto; padding: 24px 16px; }
+.c1{ text-align:center; margin-bottom: 24px; }
+.coach{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px,1fr));
+  gap: 24px;
+  padding-bottom: 24px; /* 與下方卡片留白 */
+}
+.coach-card{
+  background: rgba(255,255,255,.5);
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+  backdrop-filter: blur(2px);
+}
+.coach-card img{
+  width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px;
+}
+
+/* 若你的 footer 本來就是 fixed-bottom，確保層級正確 */
+footer.fixed-bottom, .footer.fixed-bottom{ z-index: 1030; }
+
+
+/* ===== 體驗課提示 Modal 美化 ===== */
+
+.trial-modal {
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.25);
+  padding: 6px;
+}
+
+.trial-modal .modal-title {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.trial-icon {
+  font-size: 1.4rem;
+}
+
+.trial-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+}
+
+.trial-card {
+  background: #f8f9fb;
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+.trial-card .label {
+  font-size: 0.85rem;
+  color: #777;
+  margin-bottom: 4px;
+}
+
+.trial-card .value {
+  font-weight: 600;
+  color: #333;
+}
+
+.trial-card.highlight {
+  background: linear-gradient(135deg, #6f61c0, #8a7cf0);
+  color: #fff;
+}
+
+.trial-card.highlight .label,
+.trial-card.highlight .value {
+  color: #fff;
+}
+
+.trial-arrow {
+  font-size: 1.2rem;
+  color: #999;
+}
+
+.trial-hint {
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 6px;
+}
